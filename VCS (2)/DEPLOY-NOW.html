@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deploy VCS Website to Vercel</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.content {
+  padding: 40px;
+}
+
+.method {
+  background: #f7fafc;
+  border-left: 4px solid #667eea;
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 10px;
+}
+
+.method h2 {
+  color: #2d3748;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  background: #48bb78;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step-counter;
+}
+
+.steps li {
+  counter-increment: step-counter;
+  margin-bottom: 20px;
+  padding-left: 50px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.steps li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #667eea;
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.code-block {
+  background: #2d3748;
+  color: #48bb78;
+  padding: 20px;
+  border-radius: 10px;
+  font-family: 'Courier New', monospace;
+  margin: 15px 0;
+  overflow-x: auto;
+}
+
+.button {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 10px 10px 10px 0;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.info-box {
+  background: #edf2f7;
+  border: 2px solid #cbd5e0;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.info-box h3 {
+  color: #2d3748;
+  margin-bottom: 10px;
+}
+
+.checklist {
+  list-style: none;
+}
+
+.checklist li {
+  padding: 10px 0;
+  padding-left: 30px;
+  position: relative;
+}
+
+.checklist li::before {
+  content: '✅';
+  position: absolute;
+  left: 0;
+}
+
+.warning {
+  background: #fff5f5;
+  border-left: 4px solid #fc8181;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 5px;
+}
+
+.success {
+  background: #f0fff4;
+  border-left: 4px solid #48bb78;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 5px;
+}
+
+.footer {
+  background: #2d3748;
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+.emoji {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="emoji">🚀</div>
+    <h1>Deploy to Vercel</h1>
+    <p>Get your VCS website live in 3 minutes</p>
+  </div>
+
+  <div class="content">
+    
+    <div class="success">
+      <h3>✅ Your Website is Ready!</h3>
+      <p>All files are prepared and configured for deployment.</p>
+    </div>
+
+    <!-- METHOD 1 -->
+    <div class="method">
+      <h2>
+        <span class="emoji">🌐</span>
+        Method 1: Vercel Dashboard
+        <span class="badge">EASIEST</span>
+      </h2>
+      
+      <p style="margin-bottom: 20px;">Perfect for first-time deployment. No terminal needed!</p>
+      
+      <ol class="steps">
+        <li>
+          <strong>Open Vercel</strong><br>
+          Go to <a href="https://vercel.com" target="_blank">vercel.com</a> and sign in
+        </li>
+        <li>
+          <strong>Create New Project</strong><br>
+          Click "Add New..." → "Project"
+        </li>
+        <li>
+          <strong>Import Your Files</strong><br>
+          Click "Browse" and navigate to:<br>
+          <div class="code-block">/Users/akashcetorelli/Downloads/VCS (2)</div>
+        </li>
+        <li>
+          <strong>Configure</strong><br>
+          • Project Name: <code>vcs-website</code><br>
+          • Framework: None (Static HTML)<br>
+          • Leave other settings as default
+        </li>
+        <li>
+          <strong>Deploy!</strong><br>
+          Click "Deploy" and wait 30-60 seconds
+        </li>
+      </ol>
+
+      <a href="https://vercel.com/new" target="_blank" class="button">
+        Open Vercel Dashboard →
+      </a>
+    </div>
+
+    <!-- METHOD 2 -->
+    <div class="method">
+      <h2>
+        <span class="emoji">💻</span>
+        Method 2: Terminal (CLI)
+      </h2>
+      
+      <p style="margin-bottom: 20px;">Quick deployment via command line.</p>
+      
+      <ol class="steps">
+        <li>
+          <strong>Open Terminal</strong><br>
+          Press <kbd>Cmd + Space</kbd>, type "Terminal", press Enter
+        </li>
+        <li>
+          <strong>Navigate to Project</strong><br>
+          <div class="code-block">cd "/Users/akashcetorelli/Downloads/VCS (2)"</div>
+        </li>
+        <li>
+          <strong>Deploy</strong><br>
+          <div class="code-block">vercel --prod</div>
+        </li>
+        <li>
+          <strong>Follow Prompts</strong><br>
+          Answer the setup questions (first time only)
+        </li>
+      </ol>
+
+      <div class="info-box">
+        <h3>First Time Setup</h3>
+        <p>If this is your first deployment, you'll be asked:</p>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>Set up and deploy? → <strong>Y</strong></li>
+          <li>Which scope? → <strong>Select your account</strong></li>
+          <li>Link to existing project? → <strong>N</strong></li>
+          <li>Project name? → <strong>vcs-website</strong></li>
+          <li>Directory? → <strong>./</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- METHOD 3 -->
+    <div class="method">
+      <h2>
+        <span class="emoji">🔄</span>
+        Method 3: Git + Auto-Deploy
+      </h2>
+      
+      <p style="margin-bottom: 20px;">Set up automatic deployments on every update.</p>
+      
+      <ol class="steps">
+        <li>
+          <strong>Create GitHub Repository</strong><br>
+          Go to <a href="https://github.com/new" target="_blank">github.com/new</a>
+        </li>
+        <li>
+          <strong>Push Your Code</strong><br>
+          <div class="code-block">cd "/Users/akashcetorelli/Downloads/VCS (2)"
+git init
+git add .
+git commit -m "Initial commit"
+git remote add origin YOUR_REPO_URL
+git push -u origin main</div>
+        </li>
+        <li>
+          <strong>Connect to Vercel</strong><br>
+          Go to <a href="https://vercel.com/new" target="_blank">vercel.com/new</a><br>
+          Import your GitHub repository
+        </li>
+        <li>
+          <strong>Auto-Deploy Enabled!</strong><br>
+          Every push to GitHub will auto-deploy 🎉
+        </li>
+      </ol>
+    </div>
+
+    <!-- WHAT YOU GET -->
+    <div class="info-box">
+      <h3>🎁 What You Get with Vercel</h3>
+      <ul class="checklist">
+        <li>Global CDN - Lightning fast worldwide</li>
+        <li>Automatic HTTPS - SSL certificate included</li>
+        <li>Custom domains - Use your own domain</li>
+        <li>Zero configuration - Works out of the box</li>
+        <li>Instant rollbacks - Revert anytime</li>
+        <li>Preview URLs - Test before production</li>
+        <li>99.99% uptime - Enterprise reliability</li>
+      </ul>
+    </div>
+
+    <!-- AFTER DEPLOYMENT -->
+    <div class="success">
+      <h3>🎉 After Deployment</h3>
+      <p><strong>Your URLs will be:</strong></p>
+      <ul style="margin-left: 20px; margin-top: 10px;">
+        <li>Production: <code>https://vcs-website-xxx.vercel.app</code></li>
+        <li>Landing: <code>https://vcs-website-xxx.vercel.app/</code></li>
+        <li>All pages accessible via their filenames</li>
+      </ul>
+    </div>
+
+    <!-- FILES READY -->
+    <div class="info-box">
+      <h3>📁 Files Ready for Deployment</h3>
+      <ul class="checklist">
+        <li>landing.html - Portfolio landing page</li>
+        <li>index.html - Home page</li>
+        <li>about.html - About page</li>
+        <li>services.html - Services page</li>
+        <li>projects.html - Projects page</li>
+        <li>methodology.html - Methodology page</li>
+        <li>shared.css - Shared styles</li>
+        <li>vercel.json - Deployment config</li>
+        <li>uploads/ - Images folder</li>
+      </ul>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div style="text-align: center; margin: 40px 0;">
+      <h2 style="margin-bottom: 20px;">Quick Links</h2>
+      <a href="https://vercel.com/new" target="_blank" class="button">Deploy Now →</a>
+      <a href="https://vercel.com/docs" target="_blank" class="button">Documentation</a>
+      <a href="landing.html" class="button">Preview Site</a>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p><strong>VC Solutions Group</strong></p>
+    <p style="margin-top: 10px; opacity: 0.8;">
+      Your website will be live worldwide in under 60 seconds! 🚀
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

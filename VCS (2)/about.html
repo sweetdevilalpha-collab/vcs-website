@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — VC Solutions Group</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+
+/* ── PAGE HERO ── */
+#about-hero {
+  padding: 0;
+  background: var(--navy-deep);
+  position: relative; overflow: hidden;
+  min-height: 70vh;
+  display: flex; align-items: flex-end;
+}
+.about-hero-photo {
+  position: absolute; inset: 0;
+}
+.about-hero-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center 25%;
+  filter: grayscale(20%) brightness(0.55) contrast(1.1);
+  transform: scale(1.04);
+  transition: transform 10s cubic-bezier(.25,.46,.45,.94);
+}
+.about-hero-photo img.loaded { transform: scale(1.0); }
+.about-hero-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, rgba(8,20,52,0.8) 0%, rgba(8,20,52,0.3) 70%),
+    linear-gradient(to top, rgba(8,20,52,0.9) 0%, transparent 60%);
+}
+.about-hero-content {
+  position: relative; z-index: 2;
+  padding: 200px 72px 80px;
+  width: 100%;
+}
+.about-hero-title {
+  font-family: var(--serif);
+  font-size: clamp(52px, 8vw, 108px);
+  font-weight: 300; line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--warm-white);
+  margin-bottom: 32px;
+}
+.about-hero-title em { font-style: italic; color: rgba(200,162,74,0.82); }
+.about-hero-body {
+  font-size: 15px; font-weight: 300; line-height: 2;
+  color: rgba(244,242,238,0.55);
+  max-width: 540px;
+}
+
+/* ── MANDATE ── */
+#mandate {
+  background: var(--cream);
+  padding: 120px 0;
+}
+.mandate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0; align-items: start;
+}
+.mandate-left {
+  padding-right: 80px;
+  border-right: 1px solid var(--outline);
+}
+.mandate-right { padding-left: 80px; }
+.mandate-headline {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 300; line-height: 1.05;
+  letter-spacing: -0.01em; color: var(--text);
+  margin-bottom: 36px;
+}
+.mandate-headline em { font-style: italic; }
+.mandate-body {
+  font-size: 13px; font-weight: 300; line-height: 2;
+  color: var(--text-mid); margin-bottom: 16px;
+}
+.mandate-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  margin-bottom: 32px;
+  position: relative; overflow: hidden;
+}
+.mandate-values {
+  margin-top: 0;
+}
+.mv {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--outline);
+}
+.mv:first-child { border-top: 1px solid var(--outline); }
+.mv-title {
+  font-family: var(--serif);
+  font-size: 16px; font-weight: 400; color: var(--text);
+  margin-bottom: 8px; letter-spacing: 0.03em;
+}
+.mv-bar { width: 20px; height: 1px; background: var(--gold); margin-bottom: 10px; }
+.mv-text { font-size: 12px; font-weight: 300; line-height: 1.85; color: var(--text-mid); }
+
+/* ── PILLARS ── */
+#pillars {
+  background: var(--warm-white);
+  padding: 120px 0;
+}
+.pillars-header {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0; align-items: end;
+  margin-bottom: 72px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--outline);
+}
+.pillars-label-col {}
+.pillars-headline {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 300; line-height: 1.05;
+  letter-spacing: -0.01em; color: var(--text);
+}
+.pillars-headline em { font-style: italic; }
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.pillar {
+  padding: 0 48px 0 0;
+  border-right: 1px solid var(--outline);
+}
+.pillar:last-child { border-right: none; padding-right: 0; }
+.pillar:not(:first-child) { padding-left: 48px; }
+.pillar-num {
+  font-family: var(--serif); font-style: italic;
+  font-size: 64px; font-weight: 200;
+  color: rgba(200,162,74,0.12); line-height: 1;
+  margin-bottom: 16px;
+}
+.pillar-title {
+  font-family: var(--serif);
+  font-size: 22px; font-weight: 400; color: var(--text);
+  letter-spacing: 0.02em; margin-bottom: 16px;
+}
+.pillar-bar { width: 20px; height: 1px; background: var(--gold); margin-bottom: 16px; }
+.pillar-text {
+  font-size: 12px; font-weight: 300; line-height: 1.9;
+  color: var(--text-mid);
+}
+
+/* ── LEADERSHIP ── */
+#leadership {
+  background: var(--cream);
+  padding: 120px 0;
+}
+.leadership-header { margin-bottom: 72px; }
+.leadership-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 300; line-height: 1.05;
+  font-style: italic; color: var(--text);
+}
+.principals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--outline);
+}
+.principal-card {
+  padding: 64px 72px 64px 0;
+  border-right: 1px solid var(--outline);
+}
+.principal-card:last-child {
+  border-right: none;
+  padding-right: 0;
+  padding-left: 72px;
+}
+.principal-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  max-width: 320px;
+  margin-bottom: 36px;
+  position: relative; overflow: hidden;
+}
+.principal-name {
+  font-family: var(--serif);
+  font-size: 32px; font-weight: 300;
+  letter-spacing: 0.04em; color: var(--text);
+  margin-bottom: 6px;
+}
+.principal-role {
+  font-size: 9px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 24px;
+}
+.principal-bio {
+  font-size: 12px; font-weight: 300; line-height: 2;
+  color: var(--text-mid); margin-bottom: 28px;
+  max-width: 340px;
+}
+.principal-contact {
+  font-size: 11px; font-weight: 300; line-height: 2.4;
+  color: var(--text-dim);
+}
+.principal-contact a {
+  color: var(--text-dim); text-decoration: none;
+  display: block; transition: color .3s;
+}
+.principal-contact a:hover { color: var(--gold); }
+
+/* ── PRESENCE ── */
+#presence {
+  background: var(--navy-deep);
+  padding: 100px 0;
+}
+.presence-headline {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300; line-height: 1.05;
+  color: var(--warm-white);
+  margin-bottom: 64px;
+  letter-spacing: -0.01em;
+}
+.presence-headline em { font-style: italic; color: rgba(200,162,74,0.7); }
+.presence-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid rgba(200,162,74,0.1);
+}
+.presence-loc {
+  padding: 56px 0;
+  border-right: 1px solid rgba(200,162,74,0.08);
+  padding-right: 64px;
+}
+.presence-loc:last-child {
+  border-right: none;
+  padding-left: 64px;
+  padding-right: 0;
+}
+.presence-loc-img {
+  width: 100%; aspect-ratio: 16/9;
+  margin-bottom: 32px; position: relative; overflow: hidden;
+}
+.presence-city {
+  font-family: var(--serif);
+  font-size: 28px; font-weight: 300; color: var(--warm-white);
+  letter-spacing: 0.04em; margin-bottom: 8px;
+}
+.presence-state {
+  font-size: 9px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: rgba(200,162,74,0.45);
+  margin-bottom: 16px;
+}
+.presence-desc {
+  font-size: 11px; font-weight: 300; line-height: 1.9;
+  color: rgba(244,242,238,0.38);
+}
+
+/* ── PHILOSOPHY QUOTE ── */
+#about-quote {
+  background: var(--warm-white);
+  padding: 140px 0;
+  text-align: center;
+}
+.big-quote {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3.5vw, 44px);
+  font-style: italic; font-weight: 300;
+  line-height: 1.45;
+  color: var(--text);
+  max-width: 860px;
+  margin: 0 auto 32px;
+}
+.big-quote-attr {
+  font-size: 9px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--gold);
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: var(--charcoal);
+  padding: 140px 0 100px;
+  position: relative; overflow: hidden;
+}
+#contact::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 30%, rgba(200,162,74,0.04), transparent 55%);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0; position: relative;
+}
+.contact-left {
+  padding-right: 80px;
+  border-right: 1px solid rgba(200,162,74,0.12);
+}
+.contact-right { padding-left: 80px; }
+.contact-title {
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 300; line-height: 1.05;
+  color: var(--warm-white); margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+.contact-title em { font-style: italic; color: rgba(200,162,74,0.65); }
+.contact-sub {
+  font-size: 13px; font-weight: 300; line-height: 2;
+  color: rgba(244,242,238,0.4); margin-bottom: 44px; max-width: 380px;
+}
+.contact-tagline {
+  font-family: var(--serif); font-style: italic;
+  font-size: 15px; color: rgba(200,162,74,0.4);
+}
+.contact-person {
+  padding: 40px 0;
+  border-top: 1px solid rgba(200,162,74,0.12);
+}
+.contact-person:last-of-type { border-bottom: 1px solid rgba(200,162,74,0.12); }
+.contact-name {
+  font-family: var(--serif);
+  font-size: 26px; font-weight: 300; color: var(--warm-white);
+  letter-spacing: 0.04em; margin-bottom: 6px;
+}
+.contact-role-label {
+  font-size: 9px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: rgba(200,162,74,0.5);
+  margin-bottom: 18px;
+}
+.contact-detail {
+  font-size: 12px; font-weight: 300;
+  color: rgba(244,242,238,0.38); line-height: 2.4;
+}
+.contact-detail a {
+  color: rgba(244,242,238,0.38); text-decoration: none;
+  display: block; transition: color .3s;
+}
+.contact-detail a:hover { color: rgba(200,162,74,0.7); }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav" class="light-logo">
+  <a href="index.html" class="nav-logo">VC Solutions Group</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="methodology.html">Methodology</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Begin a Project</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="about-hero">
+  <div class="about-hero-photo">
+    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80&fit=crop" alt="Architecture" id="aboutHeroImg">
+  </div>
+  <div class="about-hero-overlay"></div>
+  <div class="about-hero-content">
+    <div class="label reveal" style="color:rgba(200,162,74,0.6); margin-bottom:20px;">Our Practice</div>
+    <h1 class="about-hero-title reveal d1" style="color:var(--warm-white);">The<br>Practitioner's<br><em>Mandate.</em></h1>
+    <p class="about-hero-body reveal d2" style="color:rgba(244,242,238,0.55);">At VC Solutions Group, we operate beyond the traditional advisory model. Ours is a mandate of active stewardship — and we are unwavering in that commitment, driven only by its execution.</p>
+  </div>
+</section>
+
+<!-- ── MANDATE ── -->
+<section id="mandate">
+  <div class="container">
+    <div class="mandate-grid">
+      <div class="mandate-left">
+        <div class="label reveal" style="margin-bottom:20px;">Who We Are</div>
+        <h2 class="mandate-headline reveal d1">Principal-led expertise<br>across the global <em>horizon.</em></h2>
+        <p class="mandate-body reveal d2">VC Solutions Group is an ultra-luxury owner's representative, project management, and construction management firm. We serve the world's most sophisticated real estate owners, developers, and investors.</p>
+        <p class="mandate-body reveal d2">Our principals bring decades of direct project experience in the most complex hospitality, residential, and commercial environments — from iconic hotel brands to bespoke private residences.</p>
+        <p class="mandate-body reveal d3">We do not build for the masses. We curate environments for those who understand that luxury is not an addition, but a subtraction. Our practice is founded on the principle that the finest results are born from silence and unwavering attention — principal-led, always.</p>
+      </div>
+      <div class="mandate-right">
+        <div class="mandate-img reveal d1">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80&fit=crop" alt="Architectural integrity" style="width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(15%) brightness(0.85);display:block;">
+        </div>
+        <div class="mandate-values">
+          <div class="mv reveal d2">
+            <div class="mv-bar"></div>
+            <div class="mv-title">Principal Accountability</div>
+            <div class="mv-text">Every engagement is led directly by a VCS principal — ensuring uncompromising attention from first conversation to final close-out.</div>
+          </div>
+          <div class="mv reveal d3">
+            <div class="mv-bar"></div>
+            <div class="mv-title">Ownership Advocacy</div>
+            <div class="mv-text">We protect your interests at every stage — budget, schedule, quality, and risk management — without compromise or delegation.</div>
+          </div>
+          <div class="mv reveal d4">
+            <div class="mv-bar"></div>
+            <div class="mv-title">Bespoke Team Assembly</div>
+            <div class="mv-text">We handpick the right architects, engineers, GCs, and specialists for each unique project — never a pre-assembled roster.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PILLARS ── -->
+<section id="pillars">
+  <div class="container">
+    <div class="pillars-header">
+      <div class="pillars-label-col">
+        <div class="label reveal">Our Foundation</div>
+      </div>
+      <h2 class="pillars-headline reveal d1">Precision. <em>Luxury.</em> Results.</h2>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar reveal">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">Precision.</div>
+        <div class="pillar-bar"></div>
+        <div class="pillar-text">The fingerprint of a project defines the quality of our principals' delivery. It is why every milestone serves the narrative — and why we never allow compromise on our watch.</div>
+      </div>
+      <div class="pillar reveal d2">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">Luxury.</div>
+        <div class="pillar-bar"></div>
+        <div class="pillar-text">True luxury is unspoken. It is a seamless management of attention, the geometry of states, and the absence of friction. Our practice is built around its preservation.</div>
+      </div>
+      <div class="pillar reveal d4">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">Results.</div>
+        <div class="pillar-bar"></div>
+        <div class="pillar-text">Our outcomes translate measurably into value — and are among those most trusted deliveries of those most financed of the extraordinary projects in our field.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LEADERSHIP ── -->
+<section id="leadership">
+  <div class="container">
+    <div class="leadership-header">
+      <div class="label reveal" style="margin-bottom:20px;">Leadership</div>
+      <h2 class="leadership-title reveal d1">Leadership</h2>
+    </div>
+    <div class="principals-grid">
+      <div class="principal-card reveal">
+        <div class="principal-photo" style="overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80&fit=crop&crop=faces" alt="Richard Verrino" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;filter:grayscale(15%) brightness(0.88);display:block;">
+        </div>
+        <div class="principal-name">Richard Verrino</div>
+        <div class="principal-role">Principal</div>
+        <p class="principal-bio">Richard brings over two decades of principal-level experience across ultra-luxury hotel, residential, and commercial construction — with a track record of delivering landmark projects for the world's most demanding owners.</p>
+        <div class="principal-contact">
+          <a href="tel:9176622687">917.662.2687</a>
+          <a href="mailto:rverrino@vcs-corp.com">rverrino@vcs-corp.com</a>
+        </div>
+      </div>
+      <div class="principal-card reveal d2">
+        <div class="principal-photo" style="overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&fit=crop&crop=faces" alt="Anselmo Cirifalco" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;filter:grayscale(15%) brightness(0.88);display:block;">
+        </div>
+        <div class="principal-name">Anselmo Cirifalco</div>
+        <div class="principal-role">Principal</div>
+        <p class="principal-bio">Anselmo's expertise spans the full project lifecycle — from pre-construction strategy through final close-out — with particular depth in hospitality, residential towers, and large-scale amenity programs across New York and Miami.</p>
+        <div class="principal-contact">
+          <a href="tel:2032462978">203.246.2978</a>
+          <a href="mailto:acirifalco@vcs-corp.com">acirifalco@vcs-corp.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DUAL PRESENCE ── -->
+<section id="presence">
+  <div class="container">
+    <div class="label label-gold reveal" style="margin-bottom:20px;">A Dual-Gateway Presence.</div>
+    <h2 class="presence-headline reveal d1">New York &amp; <em>Miami.</em></h2>
+    <div class="presence-grid">
+      <div class="presence-loc reveal d1">
+        <div class="presence-loc-img">
+          <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80&fit=crop" alt="New York" style="width:100%;aspect-ratio:16/9;object-fit:cover;filter:grayscale(20%) brightness(0.7);display:block;">
+        </div>
+        <div class="presence-city">Rye Brook</div>
+        <div class="presence-state">New York</div>
+        <p class="presence-desc">Our New York presence anchors us in the world's most demanding urban construction market — serving the iconic hospitality and residential projects that define the skyline.</p>
+      </div>
+      <div class="presence-loc reveal d3">
+        <div class="presence-loc-img">
+          <img src="https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?w=800&q=80&fit=crop" alt="Miami Beach" style="width:100%;aspect-ratio:16/9;object-fit:cover;filter:grayscale(20%) brightness(0.7);display:block;">
+        </div>
+        <div class="presence-city">Miami Beach</div>
+        <div class="presence-state">Florida</div>
+        <p class="presence-desc">From oceanfront luxury towers to bespoke private estates, our Miami presence positions VCS at the center of Florida's most ambitious luxury real estate development.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BIG QUOTE ── -->
+<section id="about-quote">
+  <div class="container">
+    <div class="big-quote reveal">"Precision in advice is meaningless without the courage of execution. We remain practitioners at heart, driven by the measurable outcome."</div>
+    <div class="big-quote-attr reveal d2">VC Solutions Group</div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="label label-gold reveal" style="margin-bottom:24px;">Contact</div>
+        <h2 class="contact-title reveal d1">Begin your<br>project with <em>VCS.</em></h2>
+        <p class="contact-sub reveal d2">Contact us to discuss how VC Solutions Group can serve as your trusted partner — from due diligence through final close-out.</p>
+        <div class="contact-tagline reveal d3">Where Precision Meets Luxury.</div>
+      </div>
+      <div class="contact-right">
+        <div class="contact-person reveal">
+          <div class="contact-name">Richard Verrino</div>
+          <div class="contact-role-label">Principal</div>
+          <div class="contact-detail">
+            <a href="tel:9176622687">917.662.2687</a>
+            <a href="mailto:rverrino@vcs-corp.com">rverrino@vcs-corp.com</a>
+          </div>
+        </div>
+        <div class="contact-person reveal d1">
+          <div class="contact-name">Anselmo Cirifalco</div>
+          <div class="contact-role-label">Principal</div>
+          <div class="contact-detail">
+            <a href="tel:2032462978">203.246.2978</a>
+            <a href="mailto:acirifalco@vcs-corp.com">acirifalco@vcs-corp.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">VC Solutions Group</div>
+      <div class="footer-tagline">Ultra-luxury owner's representation,<br>delivered with discretion.</div>
+    </div>
+    <nav class="footer-nav">
+      <div class="footer-nav-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="footer-contact-col">
+      <h4>Contact</h4>
+      <p>
+        <a href="tel:9176622687">Richard Verrino · 917.662.2687</a>
+        <a href="mailto:rverrino@vcs-corp.com">rverrino@vcs-corp.com</a>
+      </p>
+      <p style="margin-top:12px;">
+        <a href="tel:2032462978">Anselmo Cirifalco · 203.246.2978</a>
+        <a href="mailto:acirifalco@vcs-corp.com">acirifalco@vcs-corp.com</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 VC Solutions Group, LLC. All rights reserved.</div>
+    <div class="footer-offices">Rye Brook, New York &nbsp;·&nbsp; Miami Beach, Florida</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 56);
+  }, { passive: true });
+
+  // Hero image parallax + load
+  const aboutHeroImg = document.getElementById('aboutHeroImg');
+  if (aboutHeroImg) {
+    aboutHeroImg.addEventListener('load', () => aboutHeroImg.classList.add('loaded'));
+    if (aboutHeroImg.complete) aboutHeroImg.classList.add('loaded');
+    window.addEventListener('scroll', () => {
+      if (scrollY < window.innerHeight * 1.2) {
+        aboutHeroImg.style.transform = `scale(1.04) translateY(${scrollY * 0.15}px)`;
+      }
+    }, { passive: true });
+  }
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.07, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

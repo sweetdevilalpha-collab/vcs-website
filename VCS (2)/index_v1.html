@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VC Solutions Group — Precision. Luxury. Results.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d2554;
+    --navy-deep: #091a3d;
+    --navy-mid: #152c62;
+    --gold: #c8a24a;
+    --gold-light: #e2c06a;
+    --gold-pale: #f0e4c2;
+    --off-white: #f5f3ee;
+    --warm-white: #faf9f6;
+    --text-light: #eef0f5;
+    --text-muted: #8a8a8a;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--warm-white);
+    color: var(--navy-deep);
+    overflow-x: hidden;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.6s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(9, 26, 61, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 18px 56px;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--warm-white);
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    opacity: 0;
+    animation: fadeDown 1s 0.3s forwards;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    opacity: 0;
+    animation: fadeDown 1s 0.5s forwards;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    border: 1px solid rgba(200,162,74,0.5);
+    padding: 10px 24px;
+    transition: all 0.3s;
+    opacity: 0;
+    animation: fadeDown 1s 0.7s forwards;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-color: var(--gold);
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    height: 100vh;
+    min-height: 700px;
+    background: var(--navy-deep);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(200,162,74,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(21,44,98,0.8) 0%, transparent 50%),
+      linear-gradient(165deg, #091a3d 0%, #0d2554 50%, #091a3d 100%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,162,74,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,162,74,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: 0;
+    animation: fadeIn 2s 0.5s forwards;
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+    margin-bottom: 32px;
+  }
+  .hero-monogram {
+    font-family: var(--serif);
+    font-size: clamp(120px, 20vw, 240px);
+    font-weight: 300;
+    color: var(--warm-white);
+    letter-spacing: -0.02em;
+    line-height: 0.85;
+    opacity: 0;
+    animation: fadeUp 1.2s 0.4s forwards;
+    position: relative;
+  }
+  .hero-monogram span {
+    color: var(--gold);
+    display: inline-block;
+  }
+  .hero-line {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: expandLine 1.2s 1.2s forwards;
+    margin: 36px 0;
+  }
+  .hero-tagline {
+    font-family: var(--sans);
+    font-size: clamp(10px, 1.2vw, 13px);
+    font-weight: 300;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: rgba(238, 240, 245, 0.7);
+    opacity: 0;
+    animation: fadeUp 1s 1.4s forwards;
+  }
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(16px, 2vw, 20px);
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(238, 240, 245, 0.55);
+    margin-top: 20px;
+    max-width: 500px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 1s 1.6s forwards;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeIn 1s 2.2s forwards;
+  }
+  .hero-scroll span {
+    font-size: 8px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(200,162,74,0.6);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    animation: scrollPulse 2s 2.5s infinite;
+  }
+  .hero-offices {
+    position: absolute;
+    bottom: 40px;
+    right: 56px;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(200,162,74,0.5);
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { position: relative; }
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+
+  /* ─── REVEAL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94),
+                transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+  .reveal-delay-6 { transition-delay: 0.6s; }
+
+  /* ─── SECTION LABEL ─── */
+  .section-label {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .section-label.light { color: var(--gold-light); }
+  .section-label.light::before { background: var(--gold-light); }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--warm-white);
+    padding: 160px 0 120px;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: start;
+  }
+  .about-heading {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--navy-deep);
+    margin-bottom: 40px;
+  }
+  .about-heading em {
+    font-style: italic;
+    color: var(--navy-mid);
+  }
+  .about-text {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: #3a3a3a;
+    margin-bottom: 20px;
+  }
+  .about-text strong {
+    font-weight: 500;
+    color: var(--navy-deep);
+  }
+  .about-right {
+    padding-top: 80px;
+  }
+  .principals-label {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+  .principal-card {
+    padding: 32px 0;
+    border-top: 1px solid rgba(13,37,84,0.1);
+  }
+  .principal-card:last-child { border-bottom: 1px solid rgba(13,37,84,0.1); }
+  .principal-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--navy-deep);
+    margin-bottom: 4px;
+  }
+  .principal-title {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .principal-contact {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .principal-contact a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .principal-contact a:hover { color: var(--gold); }
+
+  /* ─── GOLD DIVIDER ─── */
+  .gold-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 20%, var(--gold) 80%, transparent 100%);
+    opacity: 0.3;
+  }
+
+  /* ─── SECTORS ─── */
+  #sectors {
+    background: var(--navy-deep);
+    padding: 140px 0;
+    overflow: hidden;
+  }
+  .sectors-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 72px;
+  }
+  .sectors-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1.1;
+  }
+  .sectors-title em { font-style: italic; color: var(--gold-light); }
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .sector-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(200,162,74,0.12);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.4s, border-color 0.4s;
+  }
+  .sector-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    transform-origin: bottom;
+  }
+  .sector-card:hover { background: rgba(200,162,74,0.06); border-color: rgba(200,162,74,0.3); }
+  .sector-card:hover::before { transform: scaleY(1); }
+  .sector-num {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: rgba(200,162,74,0.4);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .sector-name {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--warm-white);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .sector-desc {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(238,240,245,0.55);
+  }
+
+  /* ─── WHY VCS ─── */
+  #why {
+    background: var(--off-white);
+    padding: 160px 0;
+  }
+  .why-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 56px;
+    text-align: center;
+  }
+  .why-quote {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--navy-deep);
+    font-style: italic;
+    margin-bottom: 48px;
+  }
+  .why-quote strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--navy-deep);
+  }
+  .why-attrs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(13,37,84,0.08);
+    margin-top: 80px;
+  }
+  .why-attr {
+    background: var(--off-white);
+    padding: 48px 28px;
+    text-align: center;
+  }
+  .why-attr-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--navy-deep);
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+  .why-attr-icon {
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 20px;
+  }
+  .why-attr-text {
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #555;
+  }
+
+  /* ─── SERVICES ─── */
+  #services {
+    background: var(--warm-white);
+    padding: 140px 0;
+  }
+  .services-header {
+    margin-bottom: 80px;
+  }
+  .services-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 300;
+    color: var(--navy-deep);
+    line-height: 1.1;
+  }
+  .services-title em { font-style: italic; }
+  .services-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+  .service-col {
+    border-top: 2px solid var(--gold);
+    padding-top: 36px;
+  }
+  .service-num {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .service-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--navy-deep);
+    margin-bottom: 32px;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+  .service-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .service-list li {
+    font-size: 12px;
+    font-weight: 300;
+    color: #555;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(13,37,84,0.07);
+    line-height: 1.5;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .service-list li::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* ─── LIFECYCLE ─── */
+  #lifecycle {
+    background: var(--navy-deep);
+    padding: 140px 0;
+  }
+  .lifecycle-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 300;
+    color: var(--warm-white);
+    margin-bottom: 72px;
+    line-height: 1.1;
+  }
+  .lifecycle-title em { font-style: italic; color: var(--gold-light); }
+  .lifecycle-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    position: relative;
+  }
+  .lifecycle-step {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(200,162,74,0.1);
+    padding: 40px 32px;
+    position: relative;
+  }
+  .lifecycle-step-num {
+    font-family: var(--serif);
+    font-size: 64px;
+    font-weight: 300;
+    color: rgba(200,162,74,0.12);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .lifecycle-step-name {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .lifecycle-step-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lifecycle-step-items li {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(238,240,245,0.5);
+    line-height: 1.5;
+    padding-left: 12px;
+    position: relative;
+  }
+  .lifecycle-step-items li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(200,162,74,0.3);
+    font-size: 9px;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects {
+    background: var(--off-white);
+    padding: 140px 0;
+  }
+  .projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 72px;
+  }
+  .projects-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 300;
+    color: var(--navy-deep);
+    line-height: 1.1;
+  }
+  .projects-title em { font-style: italic; }
+  .projects-note {
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    max-width: 200px;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .project-card {
+    background: var(--navy-deep);
+    padding: 64px 56px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(21,44,98,0.7) 0%, rgba(9,26,61,0.9) 100%);
+    transition: opacity 0.4s;
+  }
+  .project-card:hover::before { opacity: 0.7; }
+  .project-card-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  /* Striped placeholder */
+  .project-placeholder {
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.015) 0px,
+      rgba(255,255,255,0.015) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  }
+  .project-placeholder-label {
+    position: absolute;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: rgba(200,162,74,0.25);
+    text-transform: uppercase;
+  }
+  .project-content { position: relative; }
+  .project-location {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .project-name {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--warm-white);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+  .project-type {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(238,240,245,0.55);
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+  .project-desc {
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(238,240,245,0.65);
+    margin-bottom: 24px;
+    max-width: 380px;
+  }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(200,162,74,0.4);
+    padding: 5px 12px;
+  }
+  .project-card:hover .project-name { color: var(--gold-light); }
+  .project-card-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--gold);
+    transform: scaleY(0);
+    transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    transform-origin: top;
+  }
+  .project-card:hover .project-card-accent { transform: scaleY(1); }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--navy-deep);
+    padding: 160px 0 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(200,162,74,0.05) 0%, transparent 60%);
+  }
+  .contact-inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: start;
+  }
+  .contact-left {}
+  .contact-headline {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .contact-headline em { font-style: italic; color: var(--gold-light); }
+  .contact-subhead {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(238,240,245,0.55);
+    margin-bottom: 48px;
+    max-width: 400px;
+  }
+  .contact-tagline {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  .contact-right {
+    padding-top: 24px;
+  }
+  .contact-person {
+    padding: 40px 0;
+    border-top: 1px solid rgba(200,162,74,0.2);
+  }
+  .contact-person:last-of-type { border-bottom: 1px solid rgba(200,162,74,0.2); }
+  .contact-person-name {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--warm-white);
+    margin-bottom: 8px;
+    letter-spacing: 0.06em;
+  }
+  .contact-person-role {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .contact-detail {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(238,240,245,0.6);
+    line-height: 2;
+  }
+  .contact-detail a {
+    color: rgba(238,240,245,0.6);
+    text-decoration: none;
+    transition: color 0.3s;
+    display: block;
+  }
+  .contact-detail a:hover { color: var(--gold-light); }
+  .offices-row {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(200,162,74,0.15);
+  }
+  .offices-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .offices-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(238,240,245,0.5);
+    line-height: 2;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy-deep);
+    border-top: 1px solid rgba(200,162,74,0.15);
+    padding: 32px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(238,240,245,0.4);
+    letter-spacing: 0.12em;
+  }
+  .footer-copy {
+    font-size: 10px;
+    font-weight: 300;
+    color: rgba(238,240,245,0.25);
+    letter-spacing: 0.1em;
+  }
+  .footer-tagline {
+    font-family: var(--serif);
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(200,162,74,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── KEYFRAMES ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes expandLine {
+    from { width: 0; }
+    to { width: 280px; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">VCS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#sectors">Sectors</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Begin Your Project</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">VC Solutions Group, LLC</div>
+    <div class="hero-monogram">VC<span>S</span></div>
+    <div class="hero-line"></div>
+    <div class="hero-tagline">Precision &nbsp;·&nbsp; Luxury &nbsp;·&nbsp; Results</div>
+    <div class="hero-sub">Bespoke construction consulting for the world's most discerning owners and developers.</div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+  <div class="hero-offices">New York &nbsp;·&nbsp; Miami</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-label reveal">About</div>
+        <h2 class="about-heading reveal reveal-delay-1">An ultra-luxury<br><em>owner's advocate</em><br>without compromise.</h2>
+        <p class="about-text reveal reveal-delay-2">VC Solutions Group, LLC (VCS) is an ultra-luxury owner's representative, project management, and construction management firm serving the most sophisticated real estate owners, developers, and investors across the country.</p>
+        <p class="about-text reveal reveal-delay-3">Our principals bring decades of direct project experience in the most complex hospitality, residential, and commercial environments — from iconic hotel brands to bespoke private residences.</p>
+      </div>
+      <div class="about-right">
+        <div class="principals-label reveal">Principals</div>
+        <div class="principal-card reveal reveal-delay-1">
+          <div class="principal-name">Richard Verrino</div>
+          <div class="principal-title">Principal</div>
+          <div class="principal-contact">
+            <a href="tel:9176622687">917.662.2687</a>
+            <a href="mailto:rverrino@vcs-corp.com">rverrino@vcs-corp.com</a>
+          </div>
+        </div>
+        <div class="principal-card reveal reveal-delay-2">
+          <div class="principal-name">Anselmo Cirifalco</div>
+          <div class="principal-title">Principal</div>
+          <div class="principal-contact">
+            <a href="tel:2032462978">203.246.2978</a>
+            <a href="mailto:acirifalco@vcs-corp.com">acirifalco@vcs-corp.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section id="sectors">
+  <div class="section-inner">
+    <div class="sectors-header">
+      <div>
+        <div class="section-label light reveal">Sectors</div>
+        <h2 class="sectors-title reveal reveal-delay-1">Expertise across<br>the <em>finest</em> environments.</h2>
+      </div>
+    </div>
+    <div class="sectors-grid">
+      <div class="sector-card reveal">
+        <div class="sector-num">01</div>
+        <div class="sector-name">Hotel</div>
+        <div class="sector-desc">Luxury & ultra-luxury hotel brands with complex FF&amp;E, amenity, and back-of-house requirements.</div>
+      </div>
+      <div class="sector-card reveal reveal-delay-1">
+        <div class="sector-num">02</div>
+        <div class="sector-name">Apartments</div>
+        <div class="sector-desc">High-rise and boutique multifamily developments, amenity floors, and common areas.</div>
+      </div>
+      <div class="sector-card reveal reveal-delay-2">
+        <div class="sector-num">03</div>
+        <div class="sector-name">Residential</div>
+        <div class="sector-desc">Custom private residences and ultra-high-end renovations for discerning homeowners.</div>
+      </div>
+      <div class="sector-card reveal reveal-delay-3">
+        <div class="sector-num">04</div>
+        <div class="sector-name">Amenities</div>
+        <div class="sector-desc">Spa, fitness, rooftop, pool, and signature amenity spaces within hospitality and residential.</div>
+      </div>
+      <div class="sector-card reveal reveal-delay-4">
+        <div class="sector-num">05</div>
+        <div class="sector-name">Restaurants</div>
+        <div class="sector-desc">Fine dining, bars, and lounge buildouts in high-profile hospitality environments.</div>
+      </div>
+      <div class="sector-card reveal reveal-delay-5">
+        <div class="sector-num">06</div>
+        <div class="sector-name">Concrete Restoration</div>
+        <div class="sector-desc">Structural assessments, concrete repair, waterproofing, and facade restoration programs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY VCS -->
+<section id="why">
+  <div class="why-inner">
+    <div class="section-label reveal" style="justify-content:center;">Why VCS</div>
+    <blockquote class="why-quote reveal reveal-delay-1">
+      "Our principals are not managers who manage managers — <strong>we are practitioners</strong> who have built, negotiated, and delivered at the highest levels of the industry."
+    </blockquote>
+    <p class="about-text reveal reveal-delay-2" style="font-size:14px;color:#555;max-width:680px;margin:0 auto 0;">Every engagement is led directly by a VCS principal, ensuring uncompromising attention and accountability from the first conversation to final close-out. We do not hand off. We do not delegate accountability.</p>
+    <div class="why-attrs reveal reveal-delay-3">
+      <div class="why-attr">
+        <div class="why-attr-icon"></div>
+        <div class="why-attr-title">Bespoke Assembly</div>
+        <div class="why-attr-text">We handpick the right architects, engineers, GCs, and specialists for each unique project.</div>
+      </div>
+      <div class="why-attr">
+        <div class="why-attr-icon"></div>
+        <div class="why-attr-title">Ownership Advocacy</div>
+        <div class="why-attr-text">We protect your interests at every stage — budget, schedule, quality, and risk management.</div>
+      </div>
+      <div class="why-attr">
+        <div class="why-attr-icon"></div>
+        <div class="why-attr-title">Transparent Reporting</div>
+        <div class="why-attr-text">Regular executive-level updates keep all stakeholders informed and aligned throughout.</div>
+      </div>
+      <div class="why-attr">
+        <div class="why-attr-icon"></div>
+        <div class="why-attr-title">Luxury Standard</div>
+        <div class="why-attr-text">We hold every project to the highest standard of finish, detail, and hospitality-grade quality.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <div class="section-label reveal">Services</div>
+      <h2 class="services-title reveal reveal-delay-1">Core service<br><em>offerings.</em></h2>
+    </div>
+    <div class="services-cols">
+      <div class="service-col reveal">
+        <div class="service-num">01</div>
+        <div class="service-name">Owner's Representative</div>
+        <ul class="service-list">
+          <li>Due Diligence &amp; Project Status Assessment</li>
+          <li>Existing Agreement &amp; Document Evaluation</li>
+          <li>Budget Development &amp; Cost Projections</li>
+          <li>Consultant Evaluation &amp; Contract Advisory</li>
+          <li>Critical Path Scheduling &amp; Risk Tracking</li>
+          <li>Permitting, AHJ &amp; Regulatory Coordination</li>
+          <li>Board, Stakeholder &amp; Community Presentations</li>
+          <li>Vendor Coordination &amp; GC Site Access Management</li>
+          <li>Punch List Oversight &amp; Full Project Close-Out</li>
+          <li>Final Cost Accounting &amp; Close-Out Reporting</li>
+        </ul>
+      </div>
+      <div class="service-col reveal reveal-delay-2">
+        <div class="service-num">02</div>
+        <div class="service-name">Project Management</div>
+        <ul class="service-list">
+          <li>Full Life-Cycle Program Oversight</li>
+          <li>Pre-Construction Planning &amp; Phasing Strategy</li>
+          <li>Design Maturation Oversight</li>
+          <li>RFQ / RFP Preparation &amp; Bid Leveling</li>
+          <li>Contractor &amp; Consultant Selection Advisory</li>
+          <li>Submittal, RFI &amp; Shop Drawing Management</li>
+          <li>Change Order Review &amp; Cost Negotiation</li>
+          <li>Dispute Resolution &amp; Contractor Claims Management</li>
+          <li>Monthly Progress Reporting &amp; Documentation</li>
+          <li>Closeout, Lien Releases &amp; Final Accounting</li>
+        </ul>
+      </div>
+      <div class="service-col reveal reveal-delay-4">
+        <div class="service-num">03</div>
+        <div class="service-name">Construction Management</div>
+        <ul class="service-list">
+          <li>On-Site Field Representation &amp; Oversight</li>
+          <li>Project Kick-Off Meeting Facilitation &amp; Documentation</li>
+          <li>Construction Schedule &amp; Budget Monitoring</li>
+          <li>Subcontractor &amp; Specialty Vendor Management</li>
+          <li>Quality Control &amp; Code Compliance Auditing</li>
+          <li>Safety Plan &amp; Site Logistics Review</li>
+          <li>Third-Party Inspection &amp; Commissioning Oversight</li>
+          <li>Owner &amp; Board Meeting Representation</li>
+          <li>Dispute &amp; Claim Resolution During Construction</li>
+          <li>As-Built Documentation &amp; Warranty Management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFECYCLE -->
+<section id="lifecycle">
+  <div class="section-inner">
+    <div class="section-label light reveal">Process</div>
+    <h2 class="lifecycle-title reveal reveal-delay-1">Our project <em>lifecycle.</em></h2>
+    <div class="lifecycle-steps">
+      <div class="lifecycle-step reveal">
+        <div class="lifecycle-step-num">01</div>
+        <div class="lifecycle-step-name">Planning &amp; Strategy</div>
+        <ul class="lifecycle-step-items">
+          <li>Due diligence review of all project documents</li>
+          <li>Cost estimate, budget &amp; financial projection</li>
+          <li>Schedule, timeline &amp; critical path assessment</li>
+          <li>A/E document and site condition review</li>
+          <li>Project prioritization &amp; phasing recommendations</li>
+          <li>Communication &amp; reporting protocols</li>
+        </ul>
+      </div>
+      <div class="lifecycle-step reveal reveal-delay-1">
+        <div class="lifecycle-step-num">02</div>
+        <div class="lifecycle-step-name">Pre-Construction</div>
+        <ul class="lifecycle-step-items">
+          <li>Design team &amp; specialty consultant assembly</li>
+          <li>Scope development from schematic through CDs</li>
+          <li>Budget preparation, review &amp; ownership presentation</li>
+          <li>Master schedule development &amp; milestone tracking</li>
+          <li>RFQ/RFP management, bid leveling &amp; finalist interviews</li>
+          <li>Contract review &amp; ownership-protective negotiation</li>
+        </ul>
+      </div>
+      <div class="lifecycle-step reveal reveal-delay-2">
+        <div class="lifecycle-step-num">03</div>
+        <div class="lifecycle-step-name">Construction</div>
+        <ul class="lifecycle-step-items">
+          <li>Project kick-off coordination with full site team</li>
+          <li>Shop drawing, submittal &amp; permit monitoring</li>
+          <li>AHJ &amp; governmental authority coordination</li>
+          <li>Schedule &amp; budget tracking against contract</li>
+          <li>Change order review &amp; narrative preparation</li>
+          <li>Quarterly milestone reports &amp; board presentations</li>
+        </ul>
+      </div>
+      <div class="lifecycle-step reveal reveal-delay-3">
+        <div class="lifecycle-step-num">04</div>
+        <div class="lifecycle-step-name">Closeout</div>
+        <ul class="lifecycle-step-items">
+          <li>Final inspections &amp; punch list completion oversight</li>
+          <li>Warranty, guarantee &amp; certificate collection</li>
+          <li>Regulatory permit sign-offs &amp; AHJ close-out</li>
+          <li>Final project report with full cost accounting</li>
+          <li>As-built drawings, manuals &amp; training delivery</li>
+          <li>Payment closeout &amp; contractor reconciliation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="projects-header">
+      <div>
+        <div class="section-label reveal">Portfolio</div>
+        <h2 class="projects-title reveal reveal-delay-1">Featured<br><em>projects.</em></h2>
+      </div>
+      <p class="projects-note reveal reveal-delay-2">Photography not shown in compliance with project Non-Disclosure Agreements.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-card-accent"></div>
+        <div class="project-card-bg">
+          <div class="project-placeholder"></div>
+          <div class="project-placeholder-label">New York, NY</div>
+        </div>
+        <div class="project-content">
+          <div class="project-location">New York, NY</div>
+          <div class="project-name">Aman New York</div>
+          <div class="project-type">Hotel &amp; Residential Condominiums</div>
+          <div class="project-desc">Served as Owner's Representative for one of the most anticipated ultra-luxury hotel openings in New York City. Managed pre-construction through close-out for hotel suites, residential condominiums, spa, restaurants, and signature amenity spaces.</div>
+          <div class="project-tags">
+            <span class="tag">Hotel</span>
+            <span class="tag">Residential</span>
+            <span class="tag">Amenities</span>
+            <span class="tag">Concrete Restoration</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-card-accent"></div>
+        <div class="project-card-bg">
+          <div class="project-placeholder"></div>
+          <div class="project-placeholder-label">Miami Beach, FL</div>
+        </div>
+        <div class="project-content">
+          <div class="project-location">Miami Beach, FL</div>
+          <div class="project-name">Aman Miami Beach</div>
+          <div class="project-type">Hotel &amp; Residential Condominiums</div>
+          <div class="project-desc">Owner's Representative overseeing a spectacular oceanfront development — full remediation of the existing hotel facade, construction of a new hotel tower and luxury residential tower, and secured entitlement approvals for below-grade spa and parking.</div>
+          <div class="project-tags">
+            <span class="tag">Hotel</span>
+            <span class="tag">Residential</span>
+            <span class="tag">Amenities</span>
+            <span class="tag">Concrete Restoration</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-card-accent"></div>
+        <div class="project-card-bg">
+          <div class="project-placeholder"></div>
+          <div class="project-placeholder-label">Brickell, Miami</div>
+        </div>
+        <div class="project-content">
+          <div class="project-location">Brickell, Miami, FL</div>
+          <div class="project-name">Cipriani Restaurant &amp; Lounge</div>
+          <div class="project-type">Fine Dining &amp; Lounge</div>
+          <div class="project-desc">Construction Management for the iconic Cipriani brand's flagship Miami restaurant and lounge — managed full scope from demolition through completion, including FF&amp;E install, custom millwork, lighting, and MEP, delivered on an accelerated schedule.</div>
+          <div class="project-tags">
+            <span class="tag">Restaurant</span>
+            <span class="tag">Amenities</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-card-accent"></div>
+        <div class="project-card-bg">
+          <div class="project-placeholder"></div>
+          <div class="project-placeholder-label">Miami Beach, FL</div>
+        </div>
+        <div class="project-content">
+          <div class="project-location">Miami Beach, FL</div>
+          <div class="project-name">Custom Private Residence</div>
+          <div class="project-type">Ultra-Luxury Custom Home</div>
+          <div class="project-desc">Full Owner's Representative and Project Management services for an ultra-luxury custom private residence. Assembled a bespoke team of architects, designers, and specialty subcontractors to deliver an exceptional, detail-driven result.</div>
+          <div class="project-tags">
+            <span class="tag">Residential</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-label light reveal">Contact</div>
+      <h2 class="contact-headline reveal reveal-delay-1">Begin your project<br>with <em>VCS.</em></h2>
+      <p class="contact-subhead reveal reveal-delay-2">Contact us to discuss how VC Solutions Group can serve as your trusted partner — from due diligence through final close-out.</p>
+      <div class="contact-tagline reveal reveal-delay-3">Where Precision Meets Luxury.</div>
+    </div>
+    <div class="contact-right">
+      <div class="contact-person reveal">
+        <div class="contact-person-name">Richard Verrino</div>
+        <div class="contact-person-role">Principal</div>
+        <div class="contact-detail">
+          <a href="tel:9176622687">917.662.2687</a>
+          <a href="mailto:rverrino@vcs-corp.com">rverrino@vcs-corp.com</a>
+        </div>
+      </div>
+      <div class="contact-person reveal reveal-delay-1">
+        <div class="contact-person-name">Anselmo Cirifalco</div>
+        <div class="contact-person-role">Principal</div>
+        <div class="contact-detail">
+          <a href="tel:2032462978">203.246.2978</a>
+          <a href="mailto:acirifalco@vcs-corp.com">acirifalco@vcs-corp.com</a>
+        </div>
+      </div>
+      <div class="offices-row reveal reveal-delay-2">
+        <div class="offices-label">Offices</div>
+        <div class="offices-text">
+          Rye Brook, New York<br>
+          Miami Beach, Florida
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VCS</div>
+  <div class="footer-tagline">Ultra-luxury owner's representation, delivered with discretion.</div>
+  <div class="footer-copy">© 2026 VC Solutions Group, LLC</div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth anchor scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Subtle parallax on hero
+  const heroBg = document.querySelector('.hero-bg');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      heroBg.style.transform = `translateY(${y * 0.25}px)`;
+    }
+  }, { passive: true });
+</script>
+
+</body>
+</html>

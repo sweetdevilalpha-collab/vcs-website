@@ -1,0 +1,278 @@
+/* ── VCS SHARED DESIGN SYSTEM ── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:       #0b2050;
+  --navy-deep:  #081740;
+  --navy-mid:   #0d2554;
+  --gold:       #c8a24a;
+  --gold-dim:   rgba(200,162,74,0.45);
+  --gold-faint: rgba(200,162,74,0.12);
+  --cream:      #f4f2ee;
+  --warm-white: #f9f7f4;
+  --stone:      #e8e5df;
+  --charcoal:   #1a1a18;
+  --text:       #222220;
+  --text-mid:   #5c5c58;
+  --text-dim:   #9a9a94;
+  --outline:    rgba(0,0,0,0.08);
+  --serif:      'Cormorant Garamond', 'Cormorant', Georgia, serif;
+  --sans:       'Jost', sans-serif;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--warm-white);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TYPOGRAPHY ── */
+.label {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.label-gold { color: var(--gold); }
+.label-light { color: rgba(244,242,238,0.45); }
+
+h1, h2, h3, h4, .serif { font-family: var(--serif); }
+
+/* ── LAYOUT ── */
+.container { max-width: 1320px; margin: 0 auto; padding: 0 72px; }
+.container-wide { max-width: 1440px; margin: 0 auto; padding: 0 72px; }
+
+/* ── HAIRLINES ── */
+.hr { height: 1px; background: var(--outline); }
+.hr-gold { height: 1px; background: rgba(200,162,74,0.25); }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(.22,.68,0,1.2),
+              transform 0.85s cubic-bezier(.22,.68,0,1.2);
+}
+.reveal.in { opacity: 1; transform: none; }
+.d1 { transition-delay: .08s; }
+.d2 { transition-delay: .16s; }
+.d3 { transition-delay: .24s; }
+.d4 { transition-delay: .32s; }
+.d5 { transition-delay: .40s; }
+
+/* ── NAV ── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 28px 56px;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 24px;
+  transition: background .5s, padding .4s, border-color .5s, box-shadow .5s;
+  border-bottom: 1px solid transparent;
+}
+#nav.scrolled {
+  background: rgba(249,247,244,0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 18px 56px;
+  border-bottom-color: var(--outline);
+  box-shadow: 0 1px 0 var(--outline);
+}
+#nav.dark {
+  background: transparent;
+}
+#nav.dark.scrolled {
+  background: rgba(249,247,244,0.96);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--warm-white);
+  text-decoration: none;
+  transition: color .4s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#nav.scrolled .nav-logo { color: var(--text); }
+#nav.light-logo .nav-logo { color: var(--text); }
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+  flex-shrink: 0;
+}
+.nav-links a {
+  font-size: 9px; font-weight: 400; letter-spacing: 0.28em;
+  text-transform: uppercase; color: rgba(244,242,238,0.55);
+  text-decoration: none; transition: color .3s;
+}
+#nav.scrolled .nav-links a { color: var(--text-mid); }
+#nav.light-logo .nav-links a { color: var(--text-mid); }
+.nav-links a:hover,
+.nav-links a.active { color: var(--gold) !important; }
+.nav-cta {
+  font-size: 9px; font-weight: 400; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--gold);
+  text-decoration: none;
+  border: 1px solid rgba(200,162,74,0.4);
+  padding: 10px 24px;
+  transition: all .3s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nav-cta:hover { background: var(--gold); color: var(--navy-deep) !important; border-color: var(--gold); }
+#nav.scrolled .nav-cta { color: var(--text); border-color: rgba(0,0,0,0.18); }
+#nav.scrolled .nav-cta:hover { background: var(--navy); color: var(--warm-white) !important; border-color: var(--navy); }
+
+/* ── FOOTER ── */
+#footer {
+  background: var(--navy-deep);
+  padding: 56px 72px 40px;
+}
+.footer-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(200,162,74,0.12);
+  gap: 48px;
+}
+.footer-brand { flex: 1; }
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 300; letter-spacing: 0.2em;
+  color: rgba(244,242,238,0.7);
+  margin-bottom: 12px;
+}
+.footer-tagline {
+  font-family: var(--serif); font-style: italic;
+  font-size: 13px; color: rgba(200,162,74,0.45);
+  line-height: 1.6;
+}
+.footer-nav { display: flex; gap: 80px; }
+.footer-nav-col h4 {
+  font-size: 9px; font-weight: 400; letter-spacing: 0.28em;
+  text-transform: uppercase; color: rgba(200,162,74,0.5);
+  margin-bottom: 16px;
+}
+.footer-nav-col ul { list-style: none; }
+.footer-nav-col li { margin-bottom: 10px; }
+.footer-nav-col a {
+  font-size: 11px; font-weight: 300; color: rgba(244,242,238,0.35);
+  text-decoration: none; letter-spacing: 0.06em;
+  transition: color .3s;
+}
+.footer-nav-col a:hover { color: rgba(200,162,74,0.7); }
+.footer-contact-col h4 {
+  font-size: 9px; font-weight: 400; letter-spacing: 0.28em;
+  text-transform: uppercase; color: rgba(200,162,74,0.5);
+  margin-bottom: 16px;
+}
+.footer-contact-col p {
+  font-size: 11px; font-weight: 300; color: rgba(244,242,238,0.3);
+  line-height: 2.2; letter-spacing: 0.04em;
+}
+.footer-contact-col a {
+  color: rgba(244,242,238,0.3); text-decoration: none; transition: color .3s;
+  display: block;
+}
+.footer-contact-col a:hover { color: rgba(200,162,74,0.7); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 24px;
+}
+.footer-copy {
+  font-size: 9px; font-weight: 300; letter-spacing: 0.14em;
+  color: rgba(244,242,238,0.18);
+}
+.footer-offices {
+  font-size: 9px; font-weight: 300; letter-spacing: 0.14em;
+  color: rgba(244,242,238,0.18);
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-block;
+  font-size: 9px; font-weight: 400; letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 13px 36px;
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  background: transparent;
+  transition: all .3s; cursor: pointer;
+}
+.btn:hover { background: var(--navy); color: var(--warm-white); }
+.btn-gold {
+  border-color: rgba(200,162,74,0.5);
+  color: var(--gold);
+}
+.btn-gold:hover { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+.btn-light {
+  border-color: rgba(244,242,238,0.3);
+  color: rgba(244,242,238,0.65);
+}
+.btn-light:hover { background: rgba(244,242,238,0.1); color: var(--warm-white); }
+
+/* ── IMAGE PLACEHOLDERS (simulate B&W photography) ── */
+.img-ph {
+  position: relative; overflow: hidden;
+  background: #1e2832;
+}
+.img-ph.light { background: #2a3040; }
+.img-ph.warm { background: #181e28; }
+.img-ph.mid { background: #232c38; }
+.img-ph::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(255,255,255,0.012) 18px,
+      rgba(255,255,255,0.012) 19px
+    );
+  pointer-events: none;
+}
+/* Subtle yellow accent glow on images */
+.img-ph.glow::before {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 40%; height: 40%;
+  background: radial-gradient(ellipse at bottom right, rgba(200,162,74,0.06), transparent 70%);
+  pointer-events: none; z-index: 1;
+}
+
+/* ── PAGE HEADER (inner pages) ── */
+.page-header {
+  padding: 180px 0 80px;
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--outline);
+}
+
+/* ── SECTION SPACING ── */
+.section { padding: 120px 0; }
+.section-sm { padding: 80px 0; }
+.section-lg { padding: 160px 0; }
+
+/* ── GOLD ACCENT LINE ── */
+.accent-line {
+  display: block; width: 40px; height: 1px;
+  background: var(--gold); margin-bottom: 24px;
+}
+
+/* ── PHOTO CAPTION STYLE ── */
+.caption {
+  font-family: var(--serif); font-style: italic;
+  font-size: 12px; color: var(--text-dim); letter-spacing: 0.04em;
+  margin-top: 12px;
+}
+
+/* ── SCROLL REVEAL SCRIPT (shared) ── */

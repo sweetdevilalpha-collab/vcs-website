@@ -1,0 +1,71 @@
+═══════════════════════════════════════════════════════════════
+  DEPLOY YOUR VCS WEBSITE - SIMPLE 3-STEP PROCESS
+═══════════════════════════════════════════════════════════════
+
+🎯 EASIEST METHOD - Browser Upload (No Terminal Needed!)
+
+STEP 1: Open This URL
+────────────────────────────────────────────────────────────────
+https://vercel.com/new
+
+STEP 2: Upload Your Folder
+────────────────────────────────────────────────────────────────
+1. Click the "Browse" button
+2. Navigate to this folder on your Mac:
+   
+   /Users/akashcetorelli/Downloads/VCS (2)
+   
+3. Select the entire "VCS (2)" folder
+4. Click "Open"
+
+OR
+
+Drag and drop the "VCS (2)" folder directly onto the page!
+
+STEP 3: Deploy
+────────────────────────────────────────────────────────────────
+1. Vercel will detect it's a static site
+2. Click the big "Deploy" button
+3. Wait 30-60 seconds
+4. Get your live URL!
+
+═══════════════════════════════════════════════════════════════
+
+📁 WHAT'S IN YOUR FOLDER (All Ready to Deploy):
+
+✅ landing.html      - Main entry page with all links
+✅ INDEX.html        - Navigation hub
+✅ index.html        - Home page
+✅ about.html        - About page
+✅ services.html     - Services page
+✅ projects.html     - Projects page
+✅ methodology.html  - Methodology page
+✅ shared.css        - Styling
+✅ uploads/          - Images
+✅ vercel.json       - Configuration
+
+═══════════════════════════════════════════════════════════════
+
+🌐 YOUR LIVE URL WILL BE:
+
+https://vcs-website-xxx.vercel.app
+
+(Vercel will give you the exact URL after deployment)
+
+═══════════════════════════════════════════════════════════════
+
+✨ WHAT YOU'LL SEE:
+
+1. Beautiful landing page with animated background
+2. 5 interactive cards linking to each page
+3. Smooth animations and effects
+4. All pages connected via navigation
+5. Professional luxury design
+
+═══════════════════════════════════════════════════════════════
+
+🚀 GO TO: https://vercel.com/new
+
+Then drag and drop the folder or click Browse!
+
+═══════════════════════════════════════════════════════════════

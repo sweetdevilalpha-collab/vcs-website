@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — VC Solutions Group</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+
+/* ── HERO ── */
+#services-hero {
+  min-height: 68vh;
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end;
+  background: var(--navy-deep);
+}
+.sh-photo { position: absolute; inset: 0; }
+.sh-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center 35%;
+  filter: grayscale(25%) brightness(0.48) contrast(1.12);
+}
+.sh-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, rgba(8,20,52,0.85) 0%, rgba(8,20,52,0.3) 65%),
+    linear-gradient(to top, rgba(8,20,52,0.92) 0%, transparent 55%);
+}
+.sh-content {
+  position: relative; z-index: 2;
+  padding: 180px 72px 80px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0; align-items: end;
+}
+.sh-left { padding-right: 80px; }
+.sh-right {
+  padding-left: 80px;
+  border-left: 1px solid rgba(200,162,74,0.15);
+}
+.page-overline { margin-bottom: 20px; }
+.page-title {
+  font-family: var(--serif);
+  font-size: clamp(56px, 8vw, 108px);
+  font-weight: 300; line-height: 0.93;
+  letter-spacing: -0.025em;
+  color: var(--warm-white);
+  margin-bottom: 0;
+}
+.page-title em { font-style: italic; color: rgba(200,162,74,0.82); display: block; }
+.sh-body {
+  font-size: 14px; font-weight: 300; line-height: 2;
+  color: rgba(244,242,238,0.5);
+  margin-bottom: 36px;
+}
+.sh-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgba(200,162,74,0.15);
+}
+.sh-stat { padding: 24px 32px 24px 0; border-right: 1px solid rgba(200,162,74,0.1); }
+.sh-stat:last-child { border-right: none; padding-left: 32px; padding-right: 0; }
+.sh-stat-num {
+  font-family: var(--serif);
+  font-size: 36px; font-weight: 200; line-height: 1;
+  color: var(--warm-white); margin-bottom: 6px; letter-spacing: -0.02em;
+}
+.sh-stat-label {
+  font-size: 9px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: rgba(200,162,74,0.55);
+}
+
+/* ── INTRO BAND ── */
+#intro-band {
+  background: var(--cream);
+  padding: 100px 0 80px;
+}
+.ib-grid {
+  display: grid; grid-template-columns: 5fr 7fr;
+  gap: 0; align-items: start;
+}
+.ib-left { padding-right: 80px; border-right: 1px solid var(--outline); }
+.ib-right { padding-left: 80px; }
+.sec-headline {
+  font-family: var(--serif);
+  font-size: clamp(38px, 4.5vw, 56px);
+  font-weight: 300; line-height: 1.05;
+  letter-spacing: -0.01em; color: var(--text);
+  margin-bottom: 0;
+}
+.sec-headline em { font-style: italic; }
+.sec-body {
+  font-size: 13px; font-weight: 300; line-height: 2;
+  color: var(--text-mid); margin-bottom: 16px;
+}
+
+/* ── SECTOR ROWS ── */
+#sectors-full { background: var(--warm-white); padding: 0; }
+.sector-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--outline);
+  min-height: 520px;
+}
+.sector-row:last-child { border-bottom: 1px solid var(--outline); }
+.sector-row.alt .s-img { order: 2; }
+.sector-row.alt .s-info { order: 1; }
+.s-img {
+  position: relative; overflow: hidden;
+  min-height: 480px;
+}
+.s-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(18%) brightness(0.72) contrast(1.08);
+  transition: transform 7s cubic-bezier(.25,.46,.45,.94);
+  display: block;
+}
+.s-img:hover img { transform: scale(1.04); }
+.s-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,20,52,0.45) 0%, transparent 50%);
+  pointer-events: none;
+}
+.s-img-badge {
+  position: absolute; bottom: 24px; left: 24px;
+  font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: rgba(200,162,74,0.65);
+}
+.s-info {
+  padding: 72px 72px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--warm-white);
+}
+.sector-row.alt .s-info { background: var(--cream); }
+.s-eyebrow {
+  font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.s-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+.s-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 300; line-height: 1.0;
+  letter-spacing: -0.01em; color: var(--text);
+  margin-bottom: 24px;
+}
+.s-desc {
+  font-size: 13px; font-weight: 300; line-height: 2;
+  color: var(--text-mid); margin-bottom: 28px;
+}
+.s-features { list-style: none; margin-bottom: 0; }
+.s-features li {
+  font-size: 11px; font-weight: 300; color: var(--text-mid);
+  padding: 9px 0; border-bottom: 1px solid var(--outline);
+  display: flex; gap: 14px; align-items: flex-start; line-height: 1.6;
+}
+.s-features li::before {
+  content: '—'; color: var(--gold); font-size: 9px;
+  flex-shrink: 0; margin-top: 1px;
+}
+
+/* ── CORE SERVICES ── */
+#core-services {
+  background: var(--navy-deep);
+  padding: 120px 0;
+  position: relative; overflow: hidden;
+}
+#core-services::before {
+  content: '';
+  position: absolute; right: -80px; top: -80px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,162,74,0.05) 0%, transparent 70%);
+}
+.cs-headline {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 300; line-height: 0.95;
+  letter-spacing: -0.025em; color: var(--warm-white);
+  margin-bottom: 72px;
+}
+.cs-headline em { font-style: italic; color: rgba(200,162,74,0.72); }
+.cs-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(200,162,74,0.12);
+}
+.cs-col {
+  padding: 52px 48px 52px 0;
+  border-right: 1px solid rgba(200,162,74,0.08);
+}
+.cs-col:last-child { border-right: none; }
+.cs-col:not(:first-child) { padding-left: 48px; }
+.cs-num {
+  font-family: var(--serif); font-style: italic;
+  font-size: 11px; color: rgba(200,162,74,0.3); margin-bottom: 14px;
+}
+.cs-title {
+  font-family: var(--serif);
+  font-size: 26px; font-weight: 300; color: var(--warm-white);
+  letter-spacing: 0.02em; margin-bottom: 28px; line-height: 1.1;
+}
+.cs-list { list-style: none; }
+.cs-list li {
+  font-size: 11px; font-weight: 300; color: rgba(244,242,238,0.38);
+  padding: 9px 0; border-bottom: 1px solid rgba(200,162,74,0.06);
+  display: flex; gap: 12px; align-items: flex-start; line-height: 1.6;
+}
+.cs-list li::before {
+  content: '—'; color: rgba(200,162,74,0.25); font-size: 9px;
+  flex-shrink: 0; margin-top: 1px;
+}
+
+/* ── CLOSING QUOTE ── */
+#svc-quote {
+  background: var(--warm-white);
+  padding: 140px 0;
+  text-align: center;
+}
+.svc-quote-text {
+  font-family: var(--serif);
+  font-size: clamp(20px, 3vw, 40px);
+  font-style: italic; font-weight: 300;
+  line-height: 1.45; color: var(--text);
+  max-width: 820px; margin: 0 auto 28px;
+}
+.svc-quote-attr {
+  font-size: 9px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 56px;
+}
+
+/* ── DISCUSS ── */
+#discuss {
+  background: var(--cream);
+  padding: 48px 0 100px;
+}
+.discuss-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 56px 0;
+  border-top: 1px solid var(--outline);
+  border-bottom: 1px solid var(--outline);
+  gap: 48px;
+}
+.discuss-text {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 300; line-height: 1.1;
+  letter-spacing: -0.01em; color: var(--text);
+}
+.discuss-text em { font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav" class="dark">
+  <a href="index.html" class="nav-logo">VC Solutions Group</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="methodology.html">Methodology</a></li>
+  </ul>
+  <a href="about.html#contact" class="nav-cta">Begin a Project</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="services-hero">
+  <div class="sh-photo">
+    <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=1800&q=80&fit=crop" alt="Architecture of Execution">
+  </div>
+  <div class="sh-overlay"></div>
+  <div class="sh-content">
+    <div class="sh-left">
+      <div class="label page-overline reveal" style="color:rgba(200,162,74,0.6);">Our Services</div>
+      <h1 class="page-title reveal d1">Architecture<br>of <em>Execution.</em></h1>
+    </div>
+    <div class="sh-right">
+      <p class="sh-body reveal d2">We bridge the chasm between a visionary design and a meticulously constructed reality — deploying rigorous management frameworks built for complex, high-performing environments.</p>
+      <div class="sh-stats reveal d3">
+        <div class="sh-stat">
+          <div class="sh-stat-num">3</div>
+          <div class="sh-stat-label">Core Disciplines</div>
+        </div>
+        <div class="sh-stat">
+          <div class="sh-stat-num">6</div>
+          <div class="sh-stat-label">Sectors of Expertise</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INTRO ── -->
+<section id="intro-band">
+  <div class="container">
+    <div class="ib-grid">
+      <div class="ib-left">
+        <div class="label reveal" style="margin-bottom:20px;">Curated Specializations</div>
+        <h2 class="sec-headline reveal d1">A curated catalog of architectural <em>stewardship.</em></h2>
+      </div>
+      <div class="ib-right">
+        <p class="sec-body reveal d2">Our practice is not mass management — it is a dedicated stewardship of ideas, ensuring that the intentions of visionary creators remain unsullied.</p>
+        <p class="sec-body reveal d3">We believe in the sanctity of the build. Our principals provide principal-level accountability at every phase, every milestone, and every decision point.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTORS ── -->
+<section id="sectors-full">
+
+  <!-- Hotels -->
+  <div class="sector-row">
+    <div class="s-img">
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900&q=80&fit=crop" alt="Hotels & Hospitality">
+      <div class="s-img-overlay"></div>
+      <div class="s-img-badge">Hotels &amp; Hospitality</div>
+    </div>
+    <div class="s-info">
+      <div class="s-eyebrow reveal">01 / Sector</div>
+      <h2 class="s-title reveal d1">Hotels &amp;<br>Hospitality</h2>
+      <p class="s-desc reveal d2">Managing the environments with the highest level of complexity — every guest-facing detail, the geometry of luxury amenity space, and the accountability of flagship brand standards.</p>
+      <ul class="s-features reveal d3">
+        <li>Ultra-luxury hotel brand management</li>
+        <li>FF&amp;E coordination and installation oversight</li>
+        <li>Spa, restaurant &amp; amenity program management</li>
+        <li>BOH systems and operations integration</li>
+        <li>Phased hotel operations &amp; construction coordination</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Residential -->
+  <div class="sector-row alt">
+    <div class="s-img">
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&q=80&fit=crop" alt="Private Residential">
+      <div class="s-img-overlay"></div>
+      <div class="s-img-badge">Private Residential</div>
+    </div>
+    <div class="s-info">
+      <div class="s-eyebrow reveal">02 / Sector</div>
+      <h2 class="s-title reveal d1">Private<br>Residential</h2>
+      <p class="s-desc reveal d2">Private clients demand the highest levels of both craft and discretion. We deliver total stewardship ensuring quality is never compromised and speed is never conflated with care.</p>
+      <ul class="s-features reveal d3">
+        <li>Ultra-luxury custom home management</li>
+        <li>Bespoke architect &amp; design team assembly</li>
+        <li>Specialty contractor &amp; artisan coordination</li>
+        <li>Full lifecycle owner representation</li>
+        <li>Discretion &amp; NDA-bound project delivery</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Amenities -->
+  <div class="sector-row">
+    <div class="s-img">
+      <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=900&q=80&fit=crop" alt="Curated Amenities">
+      <div class="s-img-overlay"></div>
+      <div class="s-img-badge">Curated Amenities</div>
+    </div>
+    <div class="s-info">
+      <div class="s-eyebrow reveal">03 / Sector</div>
+      <h2 class="s-title reveal d1">Curated<br>Amenities</h2>
+      <p class="s-desc reveal d2">Defining amenity spaces that anchor a luxury offering — fitness, spa, rooftop, pool — we curate their delivery with unwavering quality and operational precision.</p>
+      <ul class="s-features reveal d3">
+        <li>Spa &amp; wellness center program management</li>
+        <li>Rooftop &amp; pool deck construction oversight</li>
+        <li>Fitness center equipment &amp; fit-out coordination</li>
+        <li>Signature lounge &amp; club room delivery</li>
+        <li>Amenity brand integration &amp; operator coordination</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Restaurants -->
+  <div class="sector-row alt">
+    <div class="s-img">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80&fit=crop" alt="Restaurants & Lounges">
+      <div class="s-img-overlay"></div>
+      <div class="s-img-badge">Restaurants &amp; Lounges</div>
+    </div>
+    <div class="s-info">
+      <div class="s-eyebrow reveal">04 / Sector</div>
+      <h2 class="s-title reveal d1">Restaurants<br>&amp; Lounges</h2>
+      <p class="s-desc reveal d2">Curated dining spaces that require a fusion of aesthetic precision and operational integrity — architecture without compromise at every milestone.</p>
+      <ul class="s-features reveal d3">
+        <li>Fine dining &amp; bar buildout management</li>
+        <li>Custom millwork &amp; casework coordination</li>
+        <li>Kitchen equipment &amp; MEP integration</li>
+        <li>Lighting design &amp; specialty install oversight</li>
+        <li>Accelerated schedule delivery for brand openings</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Apartments -->
+  <div class="sector-row">
+    <div class="s-img">
+      <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=900&q=80&fit=crop" alt="Multifamily & Apartments">
+      <div class="s-img-overlay"></div>
+      <div class="s-img-badge">Multifamily &amp; Apartments</div>
+    </div>
+    <div class="s-info">
+      <div class="s-eyebrow reveal">05 / Sector</div>
+      <h2 class="s-title reveal d1">Multifamily<br>&amp; Apartments</h2>
+      <p class="s-desc reveal d2">High-rise and boutique multifamily developments demand an operations management strategy that preserves both quality and timeline across every unit and common area.</p>
+      <ul class="s-features reveal d3">
+        <li>High-rise residential tower management</li>
+        <li>Unit fit-out scheduling &amp; sequencing</li>
+        <li>Amenity floor &amp; common area oversight</li>
+        <li>Condo board &amp; HOA coordination</li>
+        <li>Phased residential occupancy management</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Concrete Restoration -->
+  <div class="sector-row alt">
+    <div class="s-img">
+      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=80&fit=crop" alt="Concrete Restoration">
+      <div class="s-img-overlay"></div>
+      <div class="s-img-badge">Concrete Restoration</div>
+    </div>
+    <div class="s-info">
+      <div class="s-eyebrow reveal">06 / Sector</div>
+      <h2 class="s-title reveal d1">Concrete<br>Restoration.</h2>
+      <p class="s-desc reveal d2">The science of longevity. Our team methodically restores the foundational integrity of aging structures — creating pathways for compliance, quality, and continuous structural integrity.</p>
+      <ul class="s-features reveal d3">
+        <li>Structural assessment &amp; condition evaluation</li>
+        <li>Concrete repair &amp; spall remediation programs</li>
+        <li>Waterproofing system design &amp; installation oversight</li>
+        <li>Facade restoration &amp; cladding replacement</li>
+        <li>Local Law 11 / FISP compliance management</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── CORE SERVICES ── -->
+<section id="core-services">
+  <div class="container">
+    <div class="label label-gold reveal" style="margin-bottom:20px;">Core Disciplines</div>
+    <h2 class="cs-headline reveal d1">Our service <em>offerings.</em></h2>
+    <div class="cs-grid">
+      <div class="cs-col reveal">
+        <div class="cs-num">01</div>
+        <div class="cs-title">Owner's<br>Representative</div>
+        <ul class="cs-list">
+          <li>Due Diligence &amp; Project Status Assessment</li>
+          <li>Existing Agreement &amp; Document Evaluation</li>
+          <li>Budget Development &amp; Cost Projections</li>
+          <li>Consultant Evaluation &amp; Contract Advisory</li>
+          <li>Critical Path Scheduling &amp; Risk Tracking</li>
+          <li>Permitting, AHJ &amp; Regulatory Coordination</li>
+          <li>Board, Stakeholder &amp; Community Presentations</li>
+          <li>Vendor Coordination &amp; GC Site Access Management</li>
+          <li>Punch List Oversight &amp; Full Project Close-Out</li>
+          <li>Final Cost Accounting &amp; Close-Out Reporting</li>
+        </ul>
+      </div>
+      <div class="cs-col reveal d2">
+        <div class="cs-num">02</div>
+        <div class="cs-title">Project<br>Management</div>
+        <ul class="cs-list">
+          <li>Full Life-Cycle Program Oversight</li>
+          <li>Pre-Construction Planning &amp; Phasing Strategy</li>
+          <li>Design Maturation Oversight</li>
+          <li>RFQ / RFP Preparation &amp; Bid Leveling</li>
+          <li>Contractor &amp; Consultant Selection Advisory</li>
+          <li>Submittal, RFI &amp; Shop Drawing Management</li>
+          <li>Change Order Review &amp; Cost Negotiation</li>
+          <li>Dispute Resolution &amp; Contractor Claims Management</li>
+          <li>Monthly Progress Reporting &amp; Documentation</li>
+          <li>Closeout, Lien Releases &amp; Final Accounting</li>
+        </ul>
+      </div>
+      <div class="cs-col reveal d4">
+        <div class="cs-num">03</div>
+        <div class="cs-title">Construction<br>Management</div>
+        <ul class="cs-list">
+          <li>On-Site Field Representation &amp; Oversight</li>
+          <li>Project Kick-Off Meeting Facilitation</li>
+          <li>Construction Schedule &amp; Budget Monitoring</li>
+          <li>Subcontractor &amp; Specialty Vendor Management</li>
+          <li>Quality Control &amp; Code Compliance Auditing</li>
+          <li>Safety Plan &amp; Site Logistics Review</li>
+          <li>Third-Party Inspection &amp; Commissioning</li>
+          <li>Owner &amp; Board Meeting Representation</li>
+          <li>Dispute &amp; Claim Resolution During Construction</li>
+          <li>As-Built Documentation &amp; Warranty Management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUOTE ── -->
+<section id="svc-quote">
+  <div class="container">
+    <div class="svc-quote-text reveal">"Begin the stewardship of your legacy."</div>
+    <div class="svc-quote-attr reveal d2">VC Solutions Group</div>
+    <div class="reveal d3" style="display:flex;gap:20px;justify-content:center;">
+      <a href="about.html#contact" class="btn">Start a Conversation</a>
+      <a href="methodology.html" class="btn btn-gold">Our Methodology &nbsp;→</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── DISCUSS ── -->
+<section id="discuss">
+  <div class="container">
+    <div class="discuss-inner">
+      <h2 class="discuss-text reveal">Discuss a <em>New Commission.</em></h2>
+      <div class="reveal d2">
+        <a href="about.html#contact" class="btn">Begin a Project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">VC Solutions Group</div>
+      <div class="footer-tagline">Ultra-luxury owner's representation,<br>delivered with discretion.</div>
+    </div>
+    <nav class="footer-nav">
+      <div class="footer-nav-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="footer-contact-col">
+      <h4>Contact</h4>
+      <p>
+        <a href="tel:9176622687">Richard Verrino · 917.662.2687</a>
+        <a href="mailto:rverrino@vcs-corp.com">rverrino@vcs-corp.com</a>
+      </p>
+      <p style="margin-top:12px;">
+        <a href="tel:2032462978">Anselmo Cirifalco · 203.246.2978</a>
+        <a href="mailto:acirifalco@vcs-corp.com">acirifalco@vcs-corp.com</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 VC Solutions Group, LLC. All rights reserved.</div>
+    <div class="footer-offices">Rye Brook, New York &nbsp;·&nbsp; Miami Beach, Florida</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 56);
+  }, { passive: true });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.06, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

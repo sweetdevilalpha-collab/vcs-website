@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#403f3f",
+                    "on-error-container": "#752121",
+                    "outline": "#757c7d",
+                    "inverse-on-surface": "#9c9d9d",
+                    "on-background": "#2d3435",
+                    "on-tertiary": "#f4faff",
+                    "primary-container": "#e5e2e1",
+                    "surface-container-low": "#f2f4f4",
+                    "on-secondary-fixed": "#433f38",
+                    "tertiary-fixed": "#d0ecff",
+                    "on-tertiary-fixed-variant": "#486272",
+                    "surface-container-high": "#e4e9ea",
+                    "primary": "#5f5e5e",
+                    "primary-dim": "#535252",
+                    "on-surface-variant": "#5a6061",
+                    "error-container": "#fe8983",
+                    "secondary-container": "#e9e1d8",
+                    "inverse-primary": "#ffffff",
+                    "on-secondary": "#fff8f1",
+                    "primary-fixed-dim": "#d7d4d3",
+                    "background": "#f9f9f9",
+                    "outline-variant": "#adb3b4",
+                    "inverse-surface": "#0c0f0f",
+                    "on-secondary-fixed-variant": "#605b54",
+                    "on-primary-container": "#525151",
+                    "on-primary": "#faf7f6",
+                    "surface-tint": "#5f5e5e",
+                    "primary-fixed": "#e5e2e1",
+                    "error": "#9f403d",
+                    "tertiary-dim": "#3c5666",
+                    "secondary-fixed-dim": "#dbd3ca",
+                    "on-surface": "#2d3435",
+                    "surface": "#f9f9f9",
+                    "on-tertiary-container": "#3e5868",
+                    "surface-container-highest": "#dde4e5",
+                    "surface-dim": "#d4dbdd",
+                    "tertiary": "#486272",
+                    "on-secondary-container": "#56514a",
+                    "on-tertiary-fixed": "#2c4655",
+                    "secondary-fixed": "#e9e1d8",
+                    "on-error": "#fff7f6",
+                    "surface-variant": "#dde4e5",
+                    "surface-container": "#ebeeef",
+                    "secondary-dim": "#57524b",
+                    "error-dim": "#4e0309",
+                    "secondary": "#635e57",
+                    "on-primary-fixed-variant": "#5c5b5b",
+                    "tertiary-fixed-dim": "#c2def0",
+                    "tertiary-container": "#d0ecff",
+                    "surface-bright": "#f9f9f9",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                "160": "10rem",
+                "240": "15rem"
+            },
+            "fontFamily": {
+                    "headline": ["Newsreader", "serif"],
+                    "body": ["Manrope", "sans-serif"],
+                    "label": ["Manrope", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F9F9F9;
+            color: #2D3435;
+            -webkit-font-smoothing: antialiased;
+        }
+        .reveal-delay-1 { transition-delay: 100ms; }
+        .reveal-delay-2 { transition-delay: 200ms; }
+        .reveal-delay-3 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-[#F9F9F9]/90 backdrop-blur-md dark:bg-[#111111]/90 fixed top-0 left-0 right-0 z-50 h-24 flex items-center">
+<div class="flex justify-between items-center w-full px-12 max-w-[1920px] mx-auto">
+<div class="text-xl font-light tracking-[0.3em] font-headline text-[#2D3435] dark:text-[#F9F9F9]">
+                VCS
+            </div>
+<div class="hidden md:flex gap-12 items-center">
+<a class="font-['Manrope'] tracking-[0.2em] text-[10px] uppercase text-[#2D3435] dark:text-white border-b border-[#2D3435] dark:border-white pb-1 hover:opacity-50 transition-opacity duration-400 ease-in-out" href="#">PORTFOLIO</a>
+<a class="font-['Manrope'] tracking-[0.2em] text-[10px] uppercase text-[#5F5E5E] dark:text-stone-500 hover:opacity-50 transition-opacity duration-400 ease-in-out" href="#">APPROACH</a>
+<a class="font-['Manrope'] tracking-[0.2em] text-[10px] uppercase text-[#5F5E5E] dark:text-stone-500 hover:opacity-50 transition-opacity duration-400 ease-in-out" href="#">MANUSCRIPT</a>
+<a class="font-['Manrope'] tracking-[0.2em] text-[10px] uppercase text-[#5F5E5E] dark:text-stone-500 hover:opacity-50 transition-opacity duration-400 ease-in-out" href="#">ENQUIRIES</a>
+</div>
+<button class="font-['Manrope'] tracking-[0.2em] text-[10px] uppercase border-b border-outline-variant/30 pb-1 hover:opacity-50 transition-opacity duration-400">
+                CONTACT
+            </button>
+</div>
+</nav>
+<main class="pt-48 overflow-x-hidden">
+<!-- Hero Header -->
+<header class="px-12 mb-40 md:mb-64">
+<div class="max-w-[1920px] mx-auto">
+<p class="label-md tracking-[0.25em] text-[10px] uppercase text-primary mb-8">Selected Works</p>
+<h1 class="font-headline italic text-7xl md:text-[10rem] leading-[0.9] tracking-tighter text-on-surface max-w-4xl">
+                    BUILT FOR PERMANENCE.
+                </h1>
+</div>
+</header>
+<!-- Editorial Gallery -->
+<section class="px-12 flex flex-col gap-40 md:gap-80 max-w-[1920px] mx-auto">
+<!-- Project 1: Aman New York -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+<div class="md:col-span-8 group overflow-hidden">
+<img class="w-full aspect-[4/5] object-cover transition-transform duration-[1000ms] group-hover:scale-105 grayscale" data-alt="Monochrome architectural view of a luxury Manhattan high-rise at dusk with cinematic lighting and deep shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrvWwnPhquV2kKi4MLarJ-sBpwG0-WfmjBdR6bJx5mjDXpUirfpwJU0vON1ng8vHE1FbvoTlMNzeArOSDGyuFbXh1bkNa9vSRi6TUfDNrOjrq36OlydHL_dbeOhfp962A7GBaa9IMqBKU4SSXScKJ236L2-4Kes6_2RzmWgvZneqx9POapdB4omZ0FZjz8XXSlCIBa7BSFNMBc20w5T22IwmtYMNdViz4Ympk-ffKnqqNaU193l_Qql0SY6c8ktr8LLrRf0nPCSQA"/>
+</div>
+<div class="md:col-span-4 md:pt-40 md:pl-20">
+<h2 class="font-headline italic text-4xl md:text-5xl text-on-surface mb-4">Aman New York</h2>
+<div class="space-y-1">
+<p class="font-['Manrope'] tracking-[0.15em] text-[11px] uppercase text-on-surface">Manhattan, NY</p>
+<p class="font-['Manrope'] tracking-[0.15em] text-[11px] uppercase text-primary">Luxury hotel + residences</p>
+</div>
+</div>
+</div>
+<!-- Project 2: Aman Miami Beach (Asymmetric offset) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-end">
+<div class="hidden md:block md:col-span-1"></div>
+<div class="md:col-span-3 order-2 md:order-1 text-right md:pb-24 pr-8">
+<h2 class="font-headline italic text-4xl md:text-5xl text-on-surface mb-4 text-left md:text-right">Aman Miami Beach</h2>
+<div class="space-y-1 text-left md:text-right">
+<p class="font-['Manrope'] tracking-[0.15em] text-[11px] uppercase text-on-surface">Miami Beach, FL</p>
+<p class="font-['Manrope'] tracking-[0.15em] text-[11px] uppercase text-primary">Oceanfront development</p>
+</div>
+</div>
+<div class="md:col-span-8 order-1 md:order-2 group overflow-hidden">
+<img class="w-full aspect-[16/9] object-cover transition-transform duration-[1000ms] group-hover:scale-105" data-alt="Cinematic shot of oceanfront architecture with minimalist concrete lines and muted tropical colors at dawn" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAetxcaFIH8tsZX_V07TkGE3XB66DP6gxNTZN7eFTFLL_o4v769ev3wVZiindU7iDKOpYJ4ZaWXsDN1Csn1FIPcCOHhFySyS9h-CDOVguBNNQV1wB2g4Q0Jm1ihjrdPekXCzj2wV6fTGbFF-lHev7Uy9IHnSyolKu1TwiyVcdpXlEeQvJBZTVkWI4Yr85GBqnB2Vqwvck8sFkpctm38K-djdJemw1ACz77R6pspeHs2kBwgg1mLSxcHo8JM_YAlyXtpeA7vZgh5Gw0"/>
+</div>
+</div>
+<!-- Project 3: Cipriani Residences -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-7 group overflow-hidden">
+<img class="w-full aspect-square object-cover transition-transform duration-[1000ms] group-hover:scale-105 grayscale" data-alt="Ultra-luxury residential interior with floor to ceiling windows, marble floors, and warm ambient evening light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX1nDjUUnZbCYyjPhcSpjbXEWab9WOR1PCucylXz5YwXfrNAfahxIXJ084KhbJ1AMk3UfkKyy3VEzbuNfzfj45re6aXokMll9URg6r16kSDg_8dTlJP850lSku9FLsRvR8avxl23RfVvUP5O8Xi_tC9jvIbQ91Bi1uCLVD-Tcs0jmnA6Ic96ATztncf2AS1V6gMAZD3dBCtrhWd_bYSgmS78GnyNfw8FHfs8gYBujY7OjSTsIwG4S65MMlTSQaVqPyNcus2Cuqbfo"/>
+</div>
+<div class="md:col-span-5 md:pl-24">
+<h2 class="font-headline italic text-4xl md:text-5xl text-on-surface mb-4">Cipriani Residences</h2>
+<div class="space-y-1">
+<p class="font-['Manrope'] tracking-[0.15em] text-[11px] uppercase text-on-surface">Miami, FL</p>
+<p class="font-['Manrope'] tracking-[0.15em] text-[11px] uppercase text-primary">Flagship hospitality</p>
+</div>
+<div class="mt-12">
+<a class="font-['Manrope'] tracking-[0.2em] text-[10px] uppercase border-b border-outline-variant pb-1 hover:text-primary transition-colors inline-block" href="#">Explore Manuscript</a>
+</div>
+</div>
+</div>
+<!-- Project 4: The Sentinel (Centered emphasis) -->
+<div class="flex flex-col items-center mt-40 md:mt-64">
+<div class="w-full max-w-5xl group overflow-hidden mb-12">
+<img class="w-full aspect-[21/9] object-cover transition-transform duration-[1000ms] group-hover:scale-105" data-alt="Bespoke custom modernist residence in a desert landscape with dramatic architectural shadows and clear blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5PeilA5L8KLzI7F3rkKSR-MsiqQvPENMNctERWZsQ0EzYHby9S8Ohi4tJYrdWlLS3qmfs2wXMBpVUyG0jYgl0hWzTbnDOwvACnTwh4Sn6PHMy4Oj6dY_xPCi8vz62Q3cud7fzHGyvAQ-1gKr1lvhzJX6A1wGX8i22InAKdiEOKUdx9OJFsf_pKp5KXLTNBpJfVPHUXDco9M4CuRkzX98WL8iy-WNvalNzADKeMjcmYiuWDWhxNdAhXgpYLLnMmzUW9o0ZjXaydxY"/>
+</div>
+<div class="text-center">
+<h2 class="font-headline italic text-5xl md:text-6xl text-on-surface mb-4">The Sentinel</h2>
+<div class="space-y-1">
+<p class="font-['Manrope'] tracking-[0.15em] text-[11px] uppercase text-on-surface">Aspen, CO</p>
+<p class="font-['Manrope'] tracking-[0.15em] text-[11px] uppercase text-primary">Bespoke custom residence</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Institutional Section (Tonal Shift) -->
+<section class="mt-80 py-40 md:py-80 bg-surface-container-low">
+<div class="px-12 max-w-[1920px] mx-auto flex flex-col items-center">
+<div class="max-w-2xl text-center">
+<span class="material-symbols-outlined text-primary mb-12 text-5xl" style="font-variation-settings: 'FILL' 0;">architecture</span>
+<h3 class="font-headline italic text-4xl md:text-5xl text-on-surface mb-8 leading-tight">Architecture is the quiet vessel for the life lived within.</h3>
+<p class="font-['Manrope'] text-sm tracking-wide text-primary-dim leading-relaxed mb-12">
+                        VCS serves as the unseen hand behind the world’s most significant hospitality and residential landmarks. We curate environments that transcend the temporary, focusing on material integrity and the emotional resonance of space.
+                    </p>
+<button class="bg-on-surface text-surface px-12 py-5 font-['Manrope'] tracking-[0.25em] text-[10px] uppercase hover:opacity-90 transition-opacity">
+                        VIEW PHILOSOPHY
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#2D3435] dark:bg-black w-full pt-40 pb-20 mt-40">
+<div class="flex flex-col md:flex-row justify-between items-end w-full px-12 max-w-[1920px] mx-auto gap-12">
+<div class="flex flex-col gap-8 w-full md:w-auto">
+<div class="text-lg font-light tracking-[0.4em] font-headline text-[#F9F9F9]">
+                    VCS GROUP
+                </div>
+<div class="flex flex-wrap gap-8">
+<a class="font-['Manrope'] tracking-[0.2em] text-[10px] uppercase font-light text-stone-400 hover:text-white transition-colors duration-500" href="#">PRIVACY</a>
+<a class="font-['Manrope'] tracking-[0.2em] text-[10px] uppercase font-light text-stone-400 hover:text-white transition-colors duration-500" href="#">TERMS</a>
+<a class="font-['Manrope'] tracking-[0.2em] text-[10px] uppercase font-light text-stone-400 hover:text-white transition-colors duration-500" href="#">INSTITUTIONAL</a>
+</div>
+</div>
+<div class="text-right flex flex-col items-end gap-4 w-full md:w-auto">
+<p class="font-['Manrope'] tracking-[0.2em] text-[10px] uppercase font-light text-[#F9F9F9]">
+                    © 2024 VC SOLUTIONS GROUP. BY APPOINTMENT ONLY.
+                </p>
+<div class="flex gap-6 mt-4">
+<span class="material-symbols-outlined text-stone-400 text-sm">public</span>
+<span class="material-symbols-outlined text-stone-400 text-sm">near_me</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

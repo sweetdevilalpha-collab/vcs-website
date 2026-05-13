@@ -1,0 +1,19 @@
+Vercel CLI 48.12.0
+Retrieving project…
+The `name` property in vercel.json is deprecated (https://vercel.link/name-prop)
+Deploying sky1caps-projects/vcs-website
+Uploading [--------------------] (0.0B/162B)
+Uploading [====================] (162.0B/162B)
+Inspect: https://vercel.com/sky1caps-projects/vcs-website/5gL6DftgVmtYcSStL7Q2PBSiVWC8 [3s]
+Production: https://vcs-website-32zujkihs-sky1caps-projects.vercel.app [3s]
+https://vcs-website-32zujkihs-sky1caps-projects.vercel.appBuilding...
+Building: Running build in Washington, D.C., USA (East) – iad1
+Building: Build machine configuration: 2 cores, 8 GB
+Building: Retrieving list of deployment files...
+Building: Previous build caches not available.
+Building: Downloading 60 deployment files...
+Building: Downloading 60 deployment files...
+Building: Running "vercel build"
+[2K[1A[2K[GProduction: https://vcs-website-32zujkihs-sky1caps-projects.vercel.app [8s]
+Completing...
+Due to `builds` existing in your configuration file, the Build and Development Settings defined in your Project Settings will not apply. Learn More: https://vercel.link/unused-build-settings

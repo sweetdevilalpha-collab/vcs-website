@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — VC Solutions Group</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+
+/* ── HERO ── */
+#projects-hero {
+  height: 72vh; min-height: 560px;
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end;
+  background: var(--navy-deep);
+}
+.ph-img {
+  position: absolute; inset: 0;
+}
+.ph-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(8,23,64,0.2) 0%, rgba(8,23,64,0.75) 70%, rgba(8,23,64,0.94) 100%);
+}
+.ph-content {
+  position: relative; z-index: 2;
+  padding: 0 72px 88px;
+  width: 100%;
+}
+.ph-overline {
+  font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(200,162,74,0.55); margin-bottom: 20px;
+  opacity: 0; animation: fadeUp .9s .4s forwards;
+}
+.ph-title {
+  font-family: var(--serif);
+  font-size: clamp(56px, 9vw, 128px);
+  font-weight: 300; line-height: 0.92;
+  letter-spacing: -0.025em; color: var(--warm-white);
+  opacity: 0; animation: fadeUp 1.1s .15s forwards;
+}
+.ph-sub {
+  font-size: 11px; font-weight: 300; letter-spacing: 0.18em;
+  color: rgba(244,242,238,0.35); margin-top: 32px;
+  opacity: 0; animation: fadeUp .9s .9s forwards;
+  max-width: 480px; line-height: 1.8;
+}
+
+/* ── NDA NOTE ── */
+#nda-note {
+  background: var(--cream);
+  padding: 48px 0;
+  border-bottom: 1px solid var(--outline);
+}
+.nda-inner {
+  display: flex; justify-content: space-between; align-items: center; gap: 40px;
+}
+.nda-text {
+  font-family: var(--serif); font-style: italic;
+  font-size: 15px; color: var(--text-mid); line-height: 1.7;
+  max-width: 600px;
+}
+.nda-label { flex-shrink: 0; }
+
+/* ── PROJECT LIST ── */
+#project-list { background: var(--warm-white); padding: 0; }
+
+.project-entry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--outline);
+  min-height: 560px;
+  position: relative;
+}
+.project-entry:last-child { border-bottom: 1px solid var(--outline); }
+.project-entry.flip .pe-img { order: 2; }
+.project-entry.flip .pe-info { order: 1; }
+
+.pe-img {
+  position: relative; overflow: hidden;
+  min-height: 520px;
+}
+.pe-info {
+  padding: 72px 80px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--warm-white);
+}
+.project-entry.flip .pe-info { background: var(--cream); }
+
+.pe-index {
+  font-family: var(--serif); font-style: italic;
+  font-size: 11px; color: var(--gold); margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.pe-index::after {
+  content: '';
+  display: block; flex: 1; height: 1px;
+  background: rgba(200,162,74,0.2);
+}
+
+.pe-location {
+  font-size: 9px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 10px;
+}
+.pe-name {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 300; line-height: 1.0;
+  letter-spacing: -0.01em; color: var(--text);
+  margin-bottom: 8px;
+}
+.pe-type {
+  font-size: 10px; font-weight: 300; letter-spacing: 0.1em;
+  color: var(--text-dim); margin-bottom: 28px;
+}
+.pe-desc {
+  font-size: 13px; font-weight: 300; line-height: 2;
+  color: var(--text-mid); margin-bottom: 32px; flex: 1;
+}
+.pe-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 40px;
+}
+.pe-rule { width: 32px; height: 1px; background: var(--gold); }
+
+/* ── ADDITIONAL PROJECTS (compressed list) ── */
+#more-projects {
+  background: var(--cream);
+  padding: 100px 0;
+}
+.more-header { margin-bottom: 56px; }
+.more-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 300; line-height: 1.05;
+  letter-spacing: -0.01em; color: var(--text);
+}
+.more-title em { font-style: italic; }
+.project-line {
+  display: grid;
+  grid-template-columns: 56px 1fr 1fr 140px;
+  gap: 0; align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--outline);
+  transition: background .3s;
+  cursor: default;
+}
+.project-line:first-of-type { border-top: 1px solid var(--outline); }
+.project-line:hover { background: rgba(200,162,74,0.03); }
+.pl-num {
+  font-family: var(--serif); font-style: italic;
+  font-size: 11px; color: rgba(200,162,74,0.35);
+}
+.pl-name {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 300; color: var(--text);
+  letter-spacing: 0.02em;
+}
+.pl-type {
+  font-size: 10px; font-weight: 300; letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+.pl-loc {
+  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); text-align: right;
+}
+
+/* ── COMMISSION BAND ── */
+#commission {
+  background: var(--charcoal);
+  padding: 120px 0;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+#commission::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgba(200,162,74,0.04), transparent 60%);
+}
+.commission-headline {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 300; line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--warm-white); margin-bottom: 24px;
+  position: relative;
+}
+.commission-headline em { font-style: italic; color: rgba(200,162,74,0.65); }
+.commission-sub {
+  font-size: 13px; font-weight: 300; line-height: 2;
+  color: rgba(244,242,238,0.38); max-width: 480px;
+  margin: 0 auto 48px; position: relative;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav" class="dark">
+  <a href="index.html" class="nav-logo">VC Solutions Group</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="methodology.html">Methodology</a></li>
+  </ul>
+  <a href="about.html#contact" class="nav-cta">Begin a Project</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="projects-hero">
+  <div class="ph-img">
+    <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=1800&q=80&fit=crop" alt="Portfolio" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(25%) brightness(0.5) contrast(1.1);">
+  </div>
+  <div class="ph-content">
+    <div class="ph-overline">Portfolio</div>
+    <h1 class="ph-title">Built for<br>Permanence.</h1>
+    <p class="ph-sub">A selective portfolio of the world's most demanding luxury construction environments — managed with absolute principal accountability.</p>
+  </div>
+</section>
+
+<!-- ── NDA NOTE ── -->
+<section id="nda-note">
+  <div class="container">
+    <div class="nda-inner">
+      <div class="nda-text reveal">"Photography not shown in compliance with project Non-Disclosure Agreements. Each project is presented with the consent of the ownership group."</div>
+      <div class="nda-label label reveal d2">Confidentiality Notice</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECT LIST ── -->
+<section id="project-list">
+
+  <!-- Aman New York -->
+  <div class="project-entry">
+    <div class="pe-img">
+      <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900&q=80&fit=crop" alt="Aman New York" style="width:100%;height:100%;min-height:520px;object-fit:cover;filter:grayscale(20%) brightness(0.72) contrast(1.08);display:block;">
+    </div>
+    <div class="pe-info">
+      <div>
+        <div class="pe-index reveal">01 / Featured Project</div>
+        <div class="pe-location reveal">New York, NY</div>
+        <h2 class="pe-name reveal d1">Aman<br>New York</h2>
+        <div class="pe-type reveal d1">Hotel &amp; Residential Condominiums</div>
+        <p class="pe-desc reveal d2">Served as Owner's Representative for one of the most anticipated ultra-luxury hotel openings in New York City. Managed pre-construction through close-out for hotel suites, residential condominiums, spa, restaurants, and signature amenity spaces within the Crown Building on Fifth Avenue.</p>
+        <div class="pe-tags reveal d3">
+          <span class="tag">Hotel</span>
+          <span class="tag">Residential</span>
+          <span class="tag">Amenities</span>
+          <span class="tag">Restaurants</span>
+          <span class="tag">Concrete Restoration</span>
+        </div>
+      </div>
+      <div class="pe-rule reveal d3"></div>
+    </div>
+  </div>
+
+  <!-- Aman Miami Beach -->
+  <div class="project-entry flip">
+    <div class="pe-img">
+      <img src="https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?w=900&q=80&fit=crop" alt="Aman Miami Beach" style="width:100%;height:100%;min-height:520px;object-fit:cover;filter:grayscale(20%) brightness(0.72) contrast(1.08);display:block;">
+    </div>
+    <div class="pe-info">
+      <div>
+        <div class="pe-index reveal">02 / Featured Project</div>
+        <div class="pe-location reveal">Miami Beach, FL</div>
+        <h2 class="pe-name reveal d1">Aman<br>Miami Beach</h2>
+        <div class="pe-type reveal d1">Hotel &amp; Residential Condominiums</div>
+        <p class="pe-desc reveal d2">Owner's Representative overseeing a spectacular oceanfront development — full remediation of the existing hotel facade, construction of a new hotel tower and luxury residential tower, and secured entitlement approvals for below-grade spa and parking structures.</p>
+        <div class="pe-tags reveal d3">
+          <span class="tag">Hotel</span>
+          <span class="tag">Residential</span>
+          <span class="tag">Amenities</span>
+          <span class="tag">Concrete Restoration</span>
+        </div>
+      </div>
+      <div class="pe-rule reveal d3"></div>
+    </div>
+  </div>
+
+  <!-- Cipriani -->
+  <div class="project-entry">
+    <div class="pe-img">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80&fit=crop" alt="Cipriani Restaurant" style="width:100%;height:100%;min-height:520px;object-fit:cover;filter:grayscale(20%) brightness(0.65) contrast(1.1);display:block;">
+    </div>
+    <div class="pe-info">
+      <div>
+        <div class="pe-index reveal">03 / Featured Project</div>
+        <div class="pe-location reveal">Brickell, Miami, FL</div>
+        <h2 class="pe-name reveal d1">Cipriani<br>Restaurant &amp; Lounge</h2>
+        <div class="pe-type reveal d1">Fine Dining &amp; Lounge</div>
+        <p class="pe-desc reveal d2">Construction Management for the iconic Cipriani brand's flagship Miami restaurant and lounge. Managed full scope from demolition through completion — including FF&amp;E installation, custom millwork, signature lighting, and full MEP integration — delivered on an accelerated schedule.</p>
+        <div class="pe-tags reveal d3">
+          <span class="tag">Restaurant</span>
+          <span class="tag">Amenities</span>
+        </div>
+      </div>
+      <div class="pe-rule reveal d3"></div>
+    </div>
+  </div>
+
+  <!-- Private Residence -->
+  <div class="project-entry flip">
+    <div class="pe-img">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80&fit=crop" alt="Private Residence" style="width:100%;height:100%;min-height:520px;object-fit:cover;filter:grayscale(15%) brightness(0.75) contrast(1.08);display:block;">
+    </div>
+    <div class="pe-info">
+      <div>
+        <div class="pe-index reveal">04 / Featured Project</div>
+        <div class="pe-location reveal">Miami Beach, FL</div>
+        <h2 class="pe-name reveal d1">Custom Private<br>Residence</h2>
+        <div class="pe-type reveal d1">Ultra-Luxury Custom Home</div>
+        <p class="pe-desc reveal d2">Full Owner's Representative and Project Management services for an ultra-luxury custom private residence. Assembled a bespoke team of architects, designers, and specialty subcontractors — delivering an exceptional, detail-driven result under strict NDA and complete principal oversight.</p>
+        <div class="pe-tags reveal d3">
+          <span class="tag">Residential</span>
+        </div>
+      </div>
+      <div class="pe-rule reveal d3"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── MORE PROJECTS ── -->
+<section id="more-projects">
+  <div class="container">
+    <div class="more-header">
+      <div class="label reveal" style="margin-bottom:16px;">Additional Commissions</div>
+      <h2 class="more-title reveal d1">Further <em>projects.</em></h2>
+    </div>
+    <div class="project-line reveal">
+      <div class="pl-num">05</div>
+      <div class="pl-name">The Sentinel</div>
+      <div class="pl-type">Ultra-Luxury Residential Tower</div>
+      <div class="pl-loc">Confidential</div>
+    </div>
+    <div class="project-line reveal">
+      <div class="pl-num">06</div>
+      <div class="pl-name">Marantha Pavilion</div>
+      <div class="pl-type">Hospitality &amp; Event Venue</div>
+      <div class="pl-loc">Confidential</div>
+    </div>
+    <div class="project-line reveal">
+      <div class="pl-num">07</div>
+      <div class="pl-name">Central Park East</div>
+      <div class="pl-type">Luxury Condominium Conversion</div>
+      <div class="pl-loc">New York, NY</div>
+    </div>
+    <div class="project-line reveal">
+      <div class="pl-num">08</div>
+      <div class="pl-name">Obsidian Residence</div>
+      <div class="pl-type">Custom Private Residence</div>
+      <div class="pl-loc">Confidential</div>
+    </div>
+    <div class="project-line reveal">
+      <div class="pl-num">09</div>
+      <div class="pl-name">Cipriani Residences</div>
+      <div class="pl-type">Branded Residential</div>
+      <div class="pl-loc">Miami, FL</div>
+    </div>
+    <div class="project-line reveal">
+      <div class="pl-num">10</div>
+      <div class="pl-name">Facade Restoration Program</div>
+      <div class="pl-type">Concrete Restoration &amp; Waterproofing</div>
+      <div class="pl-loc">New York, NY</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMMISSION CTA ── -->
+<section id="commission">
+  <div class="container" style="position:relative;">
+    <div class="label label-gold reveal" style="text-align:center;margin-bottom:20px;">New Commissions</div>
+    <h2 class="commission-headline reveal d1">The mark of <em>absolute precision.</em></h2>
+    <p class="commission-sub reveal d2">Every project in our portfolio was entrusted to a VCS principal. We accept only commissions we can serve with full accountability.</p>
+    <div class="reveal d3" style="display:flex;gap:20px;justify-content:center;">
+      <a href="about.html#contact" class="btn btn-light">Begin a Conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">VC Solutions Group</div>
+      <div class="footer-tagline">Ultra-luxury owner's representation,<br>delivered with discretion.</div>
+    </div>
+    <nav class="footer-nav">
+      <div class="footer-nav-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="footer-contact-col">
+      <h4>Contact</h4>
+      <p>
+        <a href="tel:9176622687">Richard Verrino · 917.662.2687</a>
+        <a href="mailto:rverrino@vcs-corp.com">rverrino@vcs-corp.com</a>
+      </p>
+      <p style="margin-top:12px;">
+        <a href="tel:2032462978">Anselmo Cirifalco · 203.246.2978</a>
+        <a href="mailto:acirifalco@vcs-corp.com">acirifalco@vcs-corp.com</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 VC Solutions Group, LLC. All rights reserved.</div>
+    <div class="footer-offices">Rye Brook, New York &nbsp;·&nbsp; Miami Beach, Florida</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 56);
+  }, { passive: true });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.06, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

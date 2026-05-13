@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d4dbdd",
+                        "outline-variant": "#adb3b4",
+                        "error-dim": "#4e0309",
+                        "surface-container": "#ebeeef",
+                        "primary-dim": "#535252",
+                        "on-error": "#fff7f6",
+                        "on-surface-variant": "#5a6061",
+                        "inverse-primary": "#ffffff",
+                        "primary": "#5f5e5e",
+                        "on-tertiary-container": "#5a5c5c",
+                        "tertiary-fixed-dim": "#e5e5e5",
+                        "secondary-dim": "#56534b",
+                        "on-secondary-fixed-variant": "#5f5b53",
+                        "error": "#9f403d",
+                        "outline": "#757c7d",
+                        "primary-fixed": "#e5e2e1",
+                        "surface-container-high": "#e4e9ea",
+                        "on-surface": "#2d3435",
+                        "primary-container": "#e5e2e1",
+                        "surface-bright": "#f9f9f9",
+                        "surface-variant": "#dde4e5",
+                        "secondary-fixed-dim": "#dad4c9",
+                        "tertiary-container": "#f3f3f3",
+                        "inverse-surface": "#0c0f0f",
+                        "error-container": "#fe8983",
+                        "on-primary": "#faf7f6",
+                        "surface": "#f9f9f9",
+                        "tertiary": "#5e5f60",
+                        "on-secondary": "#fff8ee",
+                        "tertiary-fixed": "#f3f3f3",
+                        "surface-container-highest": "#dde4e5",
+                        "surface-container-low": "#f2f4f4",
+                        "background": "#f9f9f9",
+                        "secondary-fixed": "#e8e2d7",
+                        "on-primary-container": "#525151",
+                        "on-error-container": "#752121",
+                        "on-primary-fixed-variant": "#5c5b5b",
+                        "surface-tint": "#5f5e5e",
+                        "on-secondary-fixed": "#423f38",
+                        "on-tertiary-fixed-variant": "#656667",
+                        "primary-fixed-dim": "#d7d4d3",
+                        "on-tertiary-fixed": "#484a4a",
+                        "on-primary-fixed": "#403f3f",
+                        "secondary": "#635f57",
+                        "inverse-on-surface": "#9c9d9d",
+                        "secondary-container": "#e8e2d7",
+                        "on-tertiary": "#f9f9f9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#55514a",
+                        "on-background": "#2d3435",
+                        "tertiary-dim": "#525354"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .newsreader-italic { font-family: 'Newsreader', serif; font-style: italic; }
+        .letter-spacing-luxury { letter-spacing: 0.15em; }
+        .letter-spacing-blueprint { letter-spacing: 0.08rem; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary selection:text-white">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/60 dark:bg-black/60 backdrop-blur-xl border-b border-neutral-200/20 dark:border-neutral-800/20 flex justify-between items-center w-full px-12 h-20 transition-colors duration-500">
+<div class="text-xl font-medium tracking-widest newsreader-italic text-neutral-900 dark:text-neutral-50">
+            VC SOLUTIONS
+        </div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-neutral-500 dark:text-neutral-400 font-medium tracking-[0.15em] text-[11px] transition-colors duration-500 hover:text-neutral-900 dark:hover:text-neutral-50" href="#">STRATEGY</a>
+<a class="text-neutral-500 dark:text-neutral-400 font-medium tracking-[0.15em] text-[11px] transition-colors duration-500 hover:text-neutral-900 dark:hover:text-neutral-50" href="#">PORTFOLIO</a>
+<a class="text-neutral-500 dark:text-neutral-400 font-medium tracking-[0.15em] text-[11px] transition-colors duration-500 hover:text-neutral-900 dark:hover:text-neutral-50" href="#">INSIGHTS</a>
+<a class="text-neutral-500 dark:text-neutral-400 font-medium tracking-[0.15em] text-[11px] transition-colors duration-500 hover:text-neutral-900 dark:hover:text-neutral-50" href="#">NETWORK</a>
+</div>
+<button class="font-medium tracking-[0.15em] text-[11px] text-neutral-900 dark:text-neutral-50 border border-neutral-900/10 dark:border-neutral-50/10 px-6 py-2 hover:bg-on-surface hover:text-surface transition-all duration-300">
+            INQUIRE
+        </button>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="min-h-[819px] flex flex-col justify-center px-16 relative overflow-hidden">
+<div class="grid grid-cols-12 gap-8 items-end">
+<div class="col-span-12 md:col-span-7">
+<span class="block font-label text-secondary text-xs letter-spacing-blueprint mb-6 uppercase">Our Methodology</span>
+<h1 class="font-headline text-6xl md:text-8xl leading-[0.9] text-on-surface max-w-2xl">
+                        A Rigorous <br/><span class="newsreader-italic">Framework.</span>
+</h1>
+</div>
+<div class="col-span-12 md:col-span-4 md:col-start-9 mb-4">
+<p class="font-body text-secondary text-lg leading-relaxed border-l border-outline-variant/30 pl-8">
+                        The architecture of capital requires more than vision. It demands a systematic distillation of complexity into absolute precision.
+                    </p>
+</div>
+</div>
+<!-- Architectural Background Joint -->
+<div class="absolute bottom-0 left-0 w-full h-[1px] bg-outline-variant/20"></div>
+</section>
+<!-- Phase 01: Discovery -->
+<section class="py-32 px-16 bg-surface">
+<div class="grid grid-cols-12 gap-16 items-start">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline text-4xl text-outline-variant/40 italic">01</span>
+</div>
+<div class="col-span-11 md:col-span-4">
+<h2 class="font-headline text-4xl mb-8">Discovery</h2>
+<p class="font-body text-on-surface-variant leading-loose mb-12">
+                        We begin at the site of origin. Identifying latent value through exhaustive data forensics and market resonance analysis. We don't look for trends; we identify the tectonic shifts that define the next decade.
+                    </p>
+<div class="space-y-4">
+<div class="flex items-center gap-4 text-xs font-label letter-spacing-blueprint text-secondary">
+<span class="w-8 h-[1px] bg-outline-variant"></span> LATENT VALUE AUDIT
+                        </div>
+<div class="flex items-center gap-4 text-xs font-label letter-spacing-blueprint text-secondary">
+<span class="w-8 h-[1px] bg-outline-variant"></span> MARKET RESONANCE
+                        </div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 md:col-start-7">
+<div class="aspect-[4/5] bg-surface-container overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-105" data-alt="Close-up of high-quality architectural blueprints with fine lines and technical notations under cool, precise lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_TPxavzB_FQ1LmzHd3Pgc7x_lCRMqhmFES_h4yw7uwJr_DKUMfO7n9z4lt9fF77xaesR83Yn3oYdHjotcrpfpMp6KuIM3d18P7dhhWbCBjb_rAI5PB-iimlLMHBOls7-mrlDp5TeXVP6h11ijSfJxWo5hEZ-vhGWKBXuqXakC1GZkgyUb1hy7wRtquMlXsRI3f5zmbchWrkxS2h6ToRqa1OrGRAp2XlWtbtxITTincLTtNAOjnVCrpmryRbKIYi6Fj9ml8MaGWGI"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Phase 02: Strategy -->
+<section class="py-32 px-16 bg-surface-container-low">
+<div class="grid grid-cols-12 gap-16 items-center">
+<div class="col-span-12 md:col-span-7">
+<div class="aspect-video bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Minimalist abstract representation of a complex network or grid, clean white lines on a deep charcoal background, professional and high-tech." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN6UHbYiK5MsxQNH-mVHWjWdigxD6AB4Xr5sCGkfPuRcPy1C1lCvo5WPuEVNsVfEhCilpAR28wmdjXy6pyOcEipLKdXO9kQKKd0C__e3URTtEgdyNgDzcn0tXgiuuNVBOBK3IB1C4luobhTd1JfOa1woBRr09RYhe8CVcAFnSu4-iPBwJezlUam2SDx_JiAhqwAWD69VeE0PrkDBRxcjUMnEIi0fxFr6smYLAzEbYW4BjUvLGgVkMlgfOfY8e2HIqMKyy-s7as6SI"/>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 md:col-start-9">
+<span class="font-headline text-4xl text-outline-variant/40 italic block mb-6">02</span>
+<h2 class="font-headline text-4xl mb-8">Strategy</h2>
+<p class="font-body text-on-surface-variant leading-loose mb-8">
+                        The blueprint for acceleration. Strategy is the elimination of noise. We construct a bespoke deployment model that balances aggressive growth with structural integrity.
+                    </p>
+<button class="text-xs font-label letter-spacing-blueprint text-on-surface border-b border-on-surface pb-1 hover:text-secondary hover:border-secondary transition-colors duration-300">
+                        REVENUE MODELS
+                    </button>
+</div>
+</div>
+</section>
+<!-- Phase 03: Execution -->
+<section class="py-32 px-16 bg-surface">
+<div class="grid grid-cols-12 gap-16">
+<div class="col-span-12 md:col-span-5 order-2 md:order-1">
+<span class="font-headline text-4xl text-outline-variant/40 italic block mb-6">03</span>
+<h2 class="font-headline text-4xl mb-8">Execution</h2>
+<p class="font-body text-on-surface-variant leading-loose mb-12">
+                        Precision in motion. Our team operates with surgical finality, deploying capital and resources through a high-frequency operational loop. We manage the friction of scale so our partners can focus on the horizon.
+                    </p>
+<div class="grid grid-cols-2 gap-8 pt-8 border-t border-outline-variant/20">
+<div>
+<span class="block text-[10px] font-label text-outline mb-2 uppercase tracking-tighter">Velocity</span>
+<span class="font-headline text-2xl">High Frequency</span>
+</div>
+<div>
+<span class="block text-[10px] font-label text-outline mb-2 uppercase tracking-tighter">Friction</span>
+<span class="font-headline text-2xl">Zero-Point</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 md:col-start-7 order-1 md:order-2">
+<div class="aspect-square bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Macro photography of precision-engineered metallic components, interlocking gears or sleek architectural joints, soft ambient shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeF503XgC9rFy3tEZ7VlAKM-Z1hg5vfCbIJXbRZbWGucIpG_VAkit3i5nUww21s6JHSMJX02HCxPLYrdwE9IIl2H1o8-Z20Z0Q7GLjmEphg9JJYWyB5_CVlHi2DTBTlwuwyjIbOdn0eBRZV-Yl6dsE77VbOIuTpZmEkO2fp6yQeSChYCfYoMYnLYGPPfxxw7mVPpDUCMebnEs132sWBxVEkpl1JtIPLKqJvzAk_Qe0w-ykCnXOOc38PW0vv3b-_5tWS79E8fdJzJ8"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Phase 04: Delivery -->
+<section class="py-32 px-16 bg-on-surface text-surface">
+<div class="max-w-4xl mx-auto text-center">
+<span class="font-headline text-4xl text-surface-container-highest/20 italic block mb-6">04</span>
+<h2 class="font-headline text-5xl md:text-7xl mb-12">Delivery</h2>
+<p class="font-body text-surface-dim text-xl leading-relaxed mb-16 px-8">
+                    The realization of the monolith. We deliver not just outcomes, but assets with architectural permanence. The final stage is a seamless transition into sustained market leadership.
+                </p>
+<div class="h-64 bg-surface-container-lowest/10 relative overflow-hidden group">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-[3000ms]" data-alt="Aerial drone shot of a modern glass skyscraper reflecting a dramatic sunset, sharp clean lines against a deep violet sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuEyGmPT0NqOqMwzbmyWjLGSDVva0FjpFXNU-fNcPjxD-GoQqHl4tOMj5gXXUlt3koS9L8qw66JM6NiotHqCsEoQgbESF17laPfGsbwte3seD2N5i8RApikmlZjn59fuqLIFJa5SgXuP-I0Km8BEol18FRAADAMZbhORPk6dqZ7O5XHfDv8y7M2teT_m-yvSgaQ528TT0QqaeytvW-pawbJHymb2kyd2tIhQZxNONudFNiFp5sSrTJTWENlXHdooe6g9i5LjmVmMk"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-label letter-spacing-luxury text-xs text-surface">PROJECT FINALITY</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quote Section -->
+<section class="py-48 px-16 bg-surface text-center overflow-hidden">
+<div class="relative inline-block">
+<span class="absolute -top-12 -left-12 font-headline text-[12rem] text-surface-container leading-none pointer-events-none opacity-50">“</span>
+<h3 class="font-headline text-4xl md:text-5xl max-w-3xl leading-snug relative z-10">
+                    Precision is not a metric; it is the <span class="newsreader-italic">moral imperative</span> of high-stakes architecture.
+                </h3>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#2D3435] text-[#FAFAFA] grid grid-cols-12 gap-8 px-16 py-24 w-full">
+<div class="col-span-12 md:col-span-4">
+<span class="text-2xl font-light Newsreader text-[#FAFAFA] mb-8 block">VC SOLUTIONS</span>
+<p class="font-body tracking-[0.08rem] text-xs text-[#635F57] leading-loose max-w-xs">
+                Designing the future of capital through architectural rigor and relentless precision.
+            </p>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h4 class="font-headline text-lg mb-6">FIRM</h4>
+<ul class="space-y-3">
+<li><a class="font-body tracking-[0.08rem] text-xs text-[#635F57] hover:text-[#FAFAFA] transition-colors duration-300" href="#">PRINCIPAL OFFICE</a></li>
+<li><a class="font-body tracking-[0.08rem] text-xs text-[#635F57] hover:text-[#FAFAFA] transition-colors duration-300" href="#">LEGAL COMPLIANCE</a></li>
+</ul>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h4 class="font-headline text-lg mb-6">CONNECT</h4>
+<ul class="space-y-3">
+<li><a class="font-body tracking-[0.08rem] text-xs text-[#635F57] hover:text-[#FAFAFA] transition-colors duration-300" href="#">PARTNERSHIPS</a></li>
+<li><a class="font-body tracking-[0.08rem] text-xs text-[#635F57] hover:text-[#FAFAFA] transition-colors duration-300" href="#">PRIVACY</a></li>
+</ul>
+</div>
+<div class="col-span-12 md:col-span-4 md:text-right flex flex-col justify-between items-end">
+<div class="text-xs font-label letter-spacing-blueprint text-[#635F57]">
+                LONDON / NEW YORK / TOKYO
+            </div>
+<div class="mt-12 md:mt-0 font-body tracking-[0.08rem] text-[10px] text-[#635F57]">
+                © 2024 VC SOLUTIONS GROUP. ARCHITECTURAL INTEGRITY SECURED.
+            </div>
+</div>
+</footer>
+</body></html>

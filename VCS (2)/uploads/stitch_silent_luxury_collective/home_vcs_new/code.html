@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VC Solutions Group | Architectural Integrity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,400;0,6..72,700;1,6..72,200;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#3b3b3b",
+                    "on-secondary-fixed-variant": "#5c5b5b",
+                    "inverse-surface": "#fcf9f8",
+                    "secondary": "#9f9d9d",
+                    "surface-dim": "#0e0e0e",
+                    "surface-container-high": "#1f2020",
+                    "outline-variant": "#484848",
+                    "on-tertiary-container": "#585751",
+                    "error": "#ee7d77",
+                    "surface-container-low": "#131313",
+                    "tertiary-fixed-dim": "#e9e5dd",
+                    "surface": "#0e0e0e",
+                    "on-primary-container": "#d9cfc0",
+                    "primary-container": "#4c463b",
+                    "surface-tint": "#cfc5b6",
+                    "tertiary-fixed": "#f7f3eb",
+                    "surface-container-lowest": "#000000",
+                    "on-secondary-container": "#c1bfbe",
+                    "surface-container": "#191a1a",
+                    "on-tertiary": "#615f59",
+                    "on-error": "#490106",
+                    "secondary-fixed-dim": "#d6d4d3",
+                    "secondary-dim": "#9f9d9d",
+                    "surface-bright": "#2c2c2c",
+                    "on-error-container": "#ff9993",
+                    "tertiary-container": "#efebe2",
+                    "on-background": "#e7e5e4",
+                    "on-secondary-fixed": "#3f3f3f",
+                    "tertiary": "#fdf9f0",
+                    "outline": "#767575",
+                    "secondary-fixed": "#e4e2e1",
+                    "on-tertiary-fixed-variant": "#686660",
+                    "surface-container-highest": "#252626",
+                    "on-surface-variant": "#acabaa",
+                    "primary-dim": "#c1b7a9",
+                    "error-dim": "#bb5551",
+                    "tertiary-dim": "#efebe2",
+                    "on-primary-fixed": "#453f34",
+                    "on-primary": "#463f34",
+                    "surface-variant": "#252626",
+                    "inverse-on-surface": "#565555",
+                    "on-tertiary-fixed": "#4b4a44",
+                    "on-primary-fixed-variant": "#625b4f",
+                    "primary-fixed": "#ece1d2",
+                    "on-secondary": "#202020",
+                    "inverse-primary": "#655e52",
+                    "primary": "#cfc5b6",
+                    "on-surface": "#e7e5e4",
+                    "background": "#0e0e0e",
+                    "error-container": "#7f2927",
+                    "primary-fixed-dim": "#ddd3c4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Newsreader", "serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #e7e5e4;
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary selection:text-on-primary">
+<nav class="fixed top-0 w-full z-50 bg-[#0e0e0e]/90 backdrop-blur-3xl flex justify-between items-center px-12 py-8 w-full">
+<div class="font-['Newsreader'] italic text-2xl tracking-tighter text-[#cfc5b6]">VC Solutions Group</div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="font-['Newsreader'] uppercase tracking-[0.2em] text-[10px] md:text-xs text-[#cfc5b6]/60 hover:text-[#cfc5b6] transition-colors duration-500" href="#">Expertise</a>
+<a class="font-['Newsreader'] uppercase tracking-[0.2em] text-[10px] md:text-xs text-[#cfc5b6]/60 hover:text-[#cfc5b6] transition-colors duration-500" href="#">Portfolio</a>
+<a class="font-['Newsreader'] uppercase tracking-[0.2em] text-[10px] md:text-xs text-[#cfc5b6]/60 hover:text-[#cfc5b6] transition-colors duration-500" href="#">Global Reach</a>
+<a class="font-['Newsreader'] uppercase tracking-[0.2em] text-[10px] md:text-xs text-[#cfc5b6]/60 hover:text-[#cfc5b6] transition-colors duration-500" href="#">Methodology</a>
+<a class="font-['Newsreader'] uppercase tracking-[0.2em] text-[10px] md:text-xs text-[#cfc5b6]/60 hover:text-[#cfc5b6] transition-colors duration-500" href="#">Contact</a>
+</div>
+<button class="font-['Newsreader'] uppercase tracking-[0.2em] text-[10px] md:text-xs bg-primary text-on-primary px-8 py-3 transition-colors hover:bg-primary-dim duration-500">Inquire</button>
+</nav>
+<main>
+<section class="relative min-h-screen flex flex-col justify-end pb-24 px-12 overflow-hidden">
+<div class="absolute inset-0 -z-10">
+<div class="absolute inset-0 bg-gradient-to-t from-[#0e0e0e] via-[#0e0e0e]/40 to-transparent z-10"></div>
+<img alt="Minimalist modern villa architecture" class="w-full h-full object-cover" data-alt="Cinematic wide shot of a minimalist brutalist villa with sharp geometric lines at dusk, warm interior lighting glowing against a dark onyx sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtIe8PQ6qY-rx00IzB-FE3RC14ovvXBusLmeHQRqk0zkF8DXFahsS_XYOTJkV-s9Xdh5-iNV7Uyhl89826RsvMUWs6OjqdYjWNoEmIjhDx6csQQ3IknLoVvzP0gJWtUO9aV37AD1V_la1rZdqUAn-JjlOCCReZmVIJRU2vxv1vEd23bQeR6UmPVx5XLo6QTgxeY7QZ5uAeU9lGjqH8O2IYQYKwH6o_LIsoetj_yvix9H5OjynYY70ogdrnAMqc4jjjig4tzpyWCVg"/>
+</div>
+<div class="max-w-screen-2xl mx-auto w-full">
+<div class="flex flex-col md:flex-row items-end justify-between gap-12">
+<div class="md:w-3/5">
+<h1 class="font-headline text-5xl md:text-8xl leading-[0.9] tracking-tighter mb-8 text-primary">
+                            PRECISION. <br/> LUXURY. <br/> RESULTS.
+                        </h1>
+<p class="font-headline italic text-xl md:text-3xl text-on-surface-variant max-w-xl leading-relaxed">
+                            Bespoke construction consulting for the world’s most discerning owners and developers.
+                        </p>
+</div>
+<div class="md:w-1/3 flex flex-col items-start border-l border-primary/20 pl-8 pb-4">
+<span class="font-label uppercase tracking-[0.3em] text-[10px] text-primary mb-4">Core Competencies</span>
+<p class="font-label text-sm tracking-widest leading-loose text-on-surface">
+                            Owner’s Representative <br/> 
+                            Project Management <br/> 
+                            Construction Management
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-40 px-12">
+<div class="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-24 items-start">
+<div class="md:col-span-4 sticky top-40">
+<div class="w-12 h-[1px] bg-primary mb-12"></div>
+<h2 class="font-headline text-4xl md:text-5xl leading-tight">THE ETHOS OF <br/>PRACTICE</h2>
+</div>
+<div class="md:col-span-8 md:pt-40">
+<p class="font-headline text-2xl md:text-4xl text-on-surface mb-16 leading-tight max-w-2xl">
+                        "We are not managers who manage managers — <span class="italic text-primary">we are practitioners.</span>"
+                    </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+<div class="space-y-8">
+<h3 class="font-label uppercase tracking-widest text-xs text-primary">Direct Involvement</h3>
+<p class="text-on-surface-variant leading-relaxed font-light">
+                                Unlike industry-standard firms where junior associates handle the complexity of high-value builds, every VCS project is anchored by direct principal involvement. We do not delegate accountability.
+                            </p>
+</div>
+<div class="space-y-8">
+<h3 class="font-label uppercase tracking-widest text-xs text-primary">Radical Accountability</h3>
+<p class="text-on-surface-variant leading-relaxed font-light">
+                                From the initial site survey to the final punch list, our signature is on every decision. We operate as an extension of the owner’s intent, protecting both the architectural integrity and the bottom line.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-12 bg-surface-container-low">
+<div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-1">
+<div class="flex-1 h-[600px] relative overflow-hidden group">
+<img alt="Commercial tower detail" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Monochrome architectural detail of a high-rise tower with sharp reflections and deep shadows in architectural photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFEvMZBmxLY44XrZtdw34FLEXZaZSnM5t8J82UKwug82mAOINtHRSxo0Q-WHj8LxiPnTngtDd0FoEkwSuk05c9Te8rMDvYVdr7ClqBIcYaGL_xuiCFW81tdRsu5CaOotPmTk8B_a_pHbClDvEMynnMhnBpFYDGU1gim7CEC7v3oNQ7Qlwh8t1M_6pnCUAD1cvkI_6LFOMFpBPFG9TOUPyc_Gpqk48PxbGn95kz13dyhFvuSOPCKesaVOwDDCC43mFe8xKTcsDuwg0"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+<span class="font-label uppercase tracking-widest text-xs text-white">Commercial Portfolio</span>
+</div>
+</div>
+<div class="flex-1 h-[600px] relative overflow-hidden group">
+<img alt="Residential luxury estate" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Luxury modern residence with stone walls and infinity pool reflecting the golden hour sky, ultra high-end architectural finish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtl5rAVHe_sFplgnW_SQ19VJ_XD_ihb93GiJnZgmUJCOfU0kC52DuIbTngHR7L-Ucp8JqeZf3JbxWqsNUhzdb9s-Q5hfYrLmamjDRBYbAXmA1aBUCJu8IzC2yAfei5Gk8Ig6VUjbsAJnj6dEEgyyxBL90R843uNtGgwQWuVEtQjJPDh7hdREp84w311VaxNjUtjg-rXlEaqhrnekKrOXoEvVYDpMuGylMjaMrcRMFg-MbvzaP8x0jGxRUXlFxjuP5omwCCG9v65H4"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+<span class="font-label uppercase tracking-widest text-xs text-white">Private Estates</span>
+</div>
+</div>
+</div>
+</section>
+<section class="py-60 px-12">
+<div class="max-w-screen-xl mx-auto text-center space-y-12">
+<h2 class="font-headline text-5xl md:text-7xl italic leading-none text-primary">Ready to begin?</h2>
+<p class="font-label uppercase tracking-[0.4em] text-xs text-on-surface-variant">Exceptional structures require exceptional oversight.</p>
+<div class="pt-12">
+<button class="border border-outline/30 px-16 py-6 font-label uppercase tracking-widest text-xs hover:bg-primary hover:text-on-primary hover:border-primary transition-all duration-700">
+                        Schedule a Consultation
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-[#0e0e0e] border-t border-[#484848]/15 pt-24 pb-12 px-12">
+<div class="max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-12">
+<div class="space-y-8">
+<div class="font-['Newsreader'] text-4xl text-[#cfc5b6]">VC Solutions Group</div>
+<div class="max-w-sm font-label text-[10px] tracking-[0.1em] uppercase leading-relaxed text-[#767575]">
+                        Providing architectural oversight and strategic project management for the world's most complex developments. Built on a foundation of silence and precision.
+                    </div>
+</div>
+<div class="flex flex-col md:flex-row gap-12 md:gap-24">
+<div class="space-y-4">
+<span class="block font-label text-[10px] tracking-[0.2em] text-primary">FIRM</span>
+<div class="flex flex-col space-y-2">
+<a class="font-['Inter'] text-[10px] tracking-[0.1em] uppercase text-[#767575] hover:text-[#cfc5b6] transition-opacity duration-300" href="#">Legal</a>
+<a class="font-['Inter'] text-[10px] tracking-[0.1em] uppercase text-[#767575] hover:text-[#cfc5b6] transition-opacity duration-300" href="#">Privacy</a>
+</div>
+</div>
+<div class="space-y-4">
+<span class="block font-label text-[10px] tracking-[0.2em] text-primary">COMMITMENT</span>
+<div class="flex flex-col space-y-2">
+<a class="font-['Inter'] text-[10px] tracking-[0.1em] uppercase text-[#767575] hover:text-[#cfc5b6] transition-opacity duration-300" href="#">Sustainability</a>
+<a class="font-['Inter'] text-[10px] tracking-[0.1em] uppercase text-[#767575] hover:text-[#cfc5b6] transition-opacity duration-300" href="#">Global Offices</a>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[#484848]/10 text-[10px] tracking-widest text-[#767575] uppercase">
+<p>© 2024 VC Solutions Group. Architectural Integrity.</p>
+<div class="flex space-x-8 mt-4 md:mt-0">
+<span>New York</span>
+<span>London</span>
+<span>Dubai</span>
+<span>Tokyo</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

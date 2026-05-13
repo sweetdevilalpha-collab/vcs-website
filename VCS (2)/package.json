@@ -1,0 +1,18 @@
+{
+  "name": "vcs-website",
+  "version": "1.0.0",
+  "description": "VC Solutions Group - Ultra-luxury owner's representative, project management, and construction management firm",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "construction",
+    "project-management",
+    "luxury",
+    "real-estate"
+  ],
+  "author": "VC Solutions Group",
+  "license": "UNLICENSED"
+}

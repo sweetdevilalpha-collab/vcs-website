@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,700&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f2f4f4",
+                    "error-dim": "#5c1202",
+                    "surface-bright": "#f9f9f9",
+                    "secondary-fixed-dim": "#dbd3c7",
+                    "tertiary-dim": "#58524b",
+                    "primary-fixed": "#e5e2e1",
+                    "secondary": "#645e55",
+                    "on-error-container": "#742410",
+                    "on-secondary": "#fff8f0",
+                    "tertiary": "#645e56",
+                    "tertiary-container": "#fcf2e8",
+                    "primary-dim": "#535252",
+                    "outline": "#757c7d",
+                    "on-error": "#fff7f6",
+                    "on-tertiary-fixed-variant": "#6c655d",
+                    "surface-tint": "#5f5e5e",
+                    "on-tertiary-container": "#615b53",
+                    "inverse-on-surface": "#9c9d9d",
+                    "primary": "#5f5e5e",
+                    "surface": "#f9f9f9",
+                    "on-primary-fixed": "#403f3f",
+                    "surface-container": "#ebeeef",
+                    "inverse-surface": "#0c0f0f",
+                    "on-surface": "#2d3435",
+                    "on-background": "#2d3435",
+                    "error": "#9e422c",
+                    "tertiary-fixed": "#fcf2e8",
+                    "on-secondary-fixed": "#433f36",
+                    "secondary-dim": "#585249",
+                    "primary-fixed-dim": "#d7d4d3",
+                    "inverse-primary": "#ffffff",
+                    "primary-container": "#e5e2e1",
+                    "on-tertiary-fixed": "#4e4941",
+                    "surface-variant": "#dde4e5",
+                    "on-primary": "#faf7f6",
+                    "on-primary-container": "#525151",
+                    "background": "#f9f9f9",
+                    "surface-container-high": "#e4e9ea",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#fe8b70",
+                    "on-surface-variant": "#5a6061",
+                    "on-primary-fixed-variant": "#5c5b5b",
+                    "secondary-fixed": "#eae1d5",
+                    "on-tertiary": "#fff8f2",
+                    "on-secondary-container": "#565148",
+                    "outline-variant": "#adb3b4",
+                    "surface-container-highest": "#dde4e5",
+                    "secondary-container": "#eae1d5",
+                    "tertiary-fixed-dim": "#eee4da",
+                    "surface-dim": "#d4dbdd",
+                    "on-secondary-fixed-variant": "#605b52"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Newsreader"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f9f9f9; color: #2d3435; margin: 0; }
+        .serif-display { font-family: 'Newsreader', serif; }
+        .detail-rail { position: absolute; left: 3rem; top: 0; bottom: 0; width: 1px; background-color: rgba(173, 179, 180, 0.15); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-surface selection:bg-primary-container selection:text-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#f9f9f9]/90 backdrop-blur-sm">
+<div class="flex justify-between items-center px-12 py-6 w-full max-auto">
+<a class="text-lg font-headline tracking-tighter text-primary" href="#">VC SOLUTIONS GROUP</a>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-primary/60 font-label text-[0.75rem] uppercase tracking-[0.15em] hover:text-secondary transition-colors duration-300" href="#">Strategy</a>
+<a class="text-primary/60 font-label text-[0.75rem] uppercase tracking-[0.15em] hover:text-secondary transition-colors duration-300" href="#">Portfolio</a>
+<a class="text-primary/60 font-label text-[0.75rem] uppercase tracking-[0.15em] hover:text-secondary transition-colors duration-300" href="#">Principals</a>
+<a class="text-primary/60 font-label text-[0.75rem] uppercase tracking-[0.15em] hover:text-secondary transition-colors duration-300" href="#">Inquiries</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="relative min-h-screen pt-32 pb-48">
+<!-- Architectural Detail Rail -->
+<div class="detail-rail hidden lg:block"></div>
+<!-- Header Section -->
+<header class="px-12 md:px-24 lg:pl-48 mb-48">
+<span class="font-label text-[0.75rem] uppercase tracking-[0.2em] text-secondary mb-6 block">Capabilities &amp; Services</span>
+<h1 class="serif-display text-5xl md:text-7xl lg:text-8xl leading-[0.9] text-primary max-w-4xl tracking-tighter">
+                Architecture of Execution.
+            </h1>
+<p class="mt-12 text-lg md:text-xl font-body text-on-surface-variant max-w-2xl leading-relaxed">
+                We bridge the divide between visionary design and structural reality through meticulously curated consulting services across the luxury built environment.
+            </p>
+</header>
+<!-- Services Catalog -->
+<section class="space-y-64">
+<!-- Specialization 01: Hotels -->
+<article class="relative grid grid-cols-1 md:grid-cols-12 gap-0">
+<div class="md:col-start-2 md:col-span-10 lg:col-start-3 lg:col-span-8">
+<div class="flex flex-col lg:flex-row gap-16 items-end lg:items-start">
+<div class="w-full lg:w-1/2 order-2 lg:order-1">
+<span class="font-label text-[0.7rem] uppercase tracking-[0.2em] text-outline mb-4 block">01 / Curated Specialization</span>
+<h2 class="serif-display text-4xl md:text-5xl text-primary mb-8 tracking-tight">Hotels</h2>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed mb-12 max-w-md">
+                                Managing the complex alchemy of high-end hospitality. We ensure that every guest touchpoint—from the structural integrity of the grand lobby to the silent efficiency of the back-of-house—meets the exacting standards of the world's most prestigious flags.
+                            </p>
+<a class="inline-flex items-center text-primary font-label text-[0.75rem] uppercase tracking-[0.15em] group border-b border-outline-variant pb-2" href="#">
+                                Case Studies <span class="material-symbols-outlined ml-4 group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+</a>
+</div>
+<div class="w-full lg:w-1/2 order-1 lg:order-2">
+<div class="bg-surface-container overflow-hidden">
+<img class="w-full aspect-[4/5] object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Luxurious minimalist hotel lobby with grand stone pillars, soft ambient lighting, and high-end modern furniture in a palette of grey and cream" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAokYcNwKSLVStrk4U8-pgWcdGtykWexbSv39UhT6zZNGIllZpRebH9UocjaXk5bO5SZSyDSKG6QpOxp4gL3SYHjsfrZghyLWAApWJQKJpao5QPeJXJfFGrxVUJSXh_r7E963orjq3Jnv1YuBtUMX6x6nG6Z5WBbNgOQwMmGxYXAoadCi93IQ9U9fB9WIuYLm8mIt9hpMMxCfQTWpC4pDO8EdxGBaPmmO3qDNgPfZkx1mkZolX6-csmDbpPjxnYgfUfbHGAEWh3CDc"/>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Specialization 02: Residential -->
+<article class="relative grid grid-cols-1 md:grid-cols-12 gap-0">
+<div class="md:col-start-2 md:col-span-10 lg:col-start-2 lg:col-span-9">
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<div class="w-full lg:w-3/5">
+<div class="bg-surface-container overflow-hidden">
+<img class="w-full aspect-video object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Architectural photograph of a modern luxury estate with clean lines, large glass windows, and concrete textures during blue hour" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmVs9ayzVZgMNP8n21RR0BSXG_3IMuEoVCoLwLoD2dJ0tgP2RMTbP918GQAl5FzQ4UTEZkcpKU9yqHDSBly_GR8_7FlS9m-3QfA9gPvm11j9LpeUnRx-vfIcxSmg8I6F9uFk05IPoDIFCvf1e7jUXaC4nJWRTbVE9ubgKy7oRjaKTRW5XDPUiteJdY_YbNgG1CkracUpYfd08UuZm4p8Sb0BphKUGipAry_DZeb01TS-3Atbdbf0zV85qgwZNunyKEbnQZyRXc978"/>
+</div>
+</div>
+<div class="w-full lg:w-2/5 px-12 md:px-0">
+<span class="font-label text-[0.7rem] uppercase tracking-[0.2em] text-outline mb-4 block">02 / Curated Specialization</span>
+<h2 class="serif-display text-4xl md:text-5xl text-primary mb-8 tracking-tight">Residential</h2>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed mb-12">
+                                Private enclaves that demand the highest level of discretion and technical precision. We oversee the transformation of architectural blueprints into living monuments of personal legacy.
+                            </p>
+<a class="inline-flex items-center text-primary font-label text-[0.75rem] uppercase tracking-[0.15em] group border-b border-outline-variant pb-2" href="#">
+                                Inquire Project <span class="material-symbols-outlined ml-4 group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+<!-- Specialization 03: Amenities -->
+<article class="relative grid grid-cols-1 md:grid-cols-12 gap-0">
+<div class="md:col-start-3 md:col-span-8">
+<div class="text-center mb-24 max-w-2xl mx-auto">
+<span class="font-label text-[0.7rem] uppercase tracking-[0.2em] text-outline mb-4 block">03 / Curated Specialization</span>
+<h2 class="serif-display text-4xl md:text-5xl text-primary mb-8 tracking-tight">Amenities</h2>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed">
+                            Crafting shared spaces that define luxury living. From subterranean wellness sanctuaries to rooftop infinity pools, we manage the infrastructure of leisure.
+                        </p>
+</div>
+<div class="bg-surface-container overflow-hidden">
+<img class="w-full aspect-[21/9] object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Top-down view of a serene infinity pool on a high-rise terrace, overlooking a calm ocean at sunset with warm orange reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOVi2IhzQqiy387gRJm_u_9xWkX7Z11MSpxBC0UuzNYOH9fJThMUR9FcFbJoK_Te13hHiHMLM2VLOT2qKbndHnBDqGy_DP7MzX10n6f0G42jffyRgIK7i7IlhdR3OgEe4lNr7refS14sHhKrj4JPKsINpUKAG9oBdrnqG6BBw_83dN-NoyOqMcZxBNk_8p_jx4cqON8fZum_cALdOs1fF_fV6mWOBwu1QmiEVaIh8XdbCfkI-LgH_h10jH8TIDorf-C1NZ4GgXsRQ"/>
+</div>
+</div>
+</article>
+<!-- Specialization 04: Restaurants -->
+<article class="relative grid grid-cols-1 md:grid-cols-12 gap-0">
+<div class="md:col-start-2 md:col-span-10 lg:col-start-4 lg:col-span-7">
+<div class="flex flex-col lg:flex-row-reverse gap-16 items-start">
+<div class="w-full lg:w-1/2">
+<span class="font-label text-[0.7rem] uppercase tracking-[0.2em] text-outline mb-4 block">04 / Curated Specialization</span>
+<h2 class="serif-display text-4xl md:text-5xl text-primary mb-8 tracking-tight">Restaurants</h2>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed mb-12">
+                                Culinary spaces that require a fusion of aesthetic mastery and operational rigor. We build the stages where world-class dining takes place.
+                            </p>
+<a class="inline-flex items-center text-primary font-label text-[0.75rem] uppercase tracking-[0.15em] group border-b border-outline-variant pb-2" href="#">
+                                View Portfolio <span class="material-symbols-outlined ml-4 group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+</a>
+</div>
+<div class="w-full lg:w-1/2">
+<div class="bg-surface-container overflow-hidden">
+<img class="w-full aspect-square object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Interior of an ultra-high-end restaurant featuring dark wood, velvet seating, and dim, moody lighting with dramatic shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_P574RFCkVRl9J57xKhulnTUQZEZDyxPdMohmyHNcRWdSuEcw0d-yDDVjEG5G-DuibN8107t8j6bVKHUMJohEx8aSG_5leIXgnSvxCHed5E8igb2q8FB6zxA9PnLI_IUkxrV49n_fI1WtYfltBD69NAzn2J314sehNEMnCasJH_HWvTZE50v0vbH-qhlgNSoe6G7HDgGSYXaKvUJX8OfntXgH6bQwucCz0mVlymOiZFu3POs4Ij9DX14Fh2Cps9oIMxL3qt2ztbQ"/>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Specialization 05: Concrete Restoration -->
+<article class="relative grid grid-cols-1 md:grid-cols-12 gap-0 mb-32">
+<div class="md:col-start-2 md:col-span-10 lg:col-start-3 lg:col-span-8 bg-surface-container-low p-12 lg:p-24">
+<div class="max-w-xl">
+<span class="font-label text-[0.7rem] uppercase tracking-[0.2em] text-outline mb-4 block">05 / Technical Mastery</span>
+<h2 class="serif-display text-4xl md:text-5xl text-primary mb-8 tracking-tight">Concrete Restoration</h2>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed mb-12">
+                            The science of longevity. Our technical experts restore the fundamental skeleton of aging monuments, ensuring structural integrity without compromising architectural heritage.
+                        </p>
+<div class="bg-primary/5 h-px w-full mb-12"></div>
+<div class="flex flex-col sm:flex-row gap-8">
+<div class="flex-1">
+<span class="font-label text-[0.6rem] uppercase tracking-widest text-outline block mb-2">Structural Analysis</span>
+<p class="text-sm text-secondary">Advanced non-destructive testing and lifecycle assessments.</p>
+</div>
+<div class="flex-1">
+<span class="font-label text-[0.6rem] uppercase tracking-widest text-outline block mb-2">Historic Preservation</span>
+<p class="text-sm text-secondary">Material-matching and traditional restoration techniques.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- Final CTA -->
+<section class="mt-48 text-center px-12">
+<h3 class="serif-display text-3xl md:text-5xl text-primary mb-12">Discuss a New Commission</h3>
+<div class="flex justify-center">
+<button class="bg-primary text-on-primary px-12 py-5 font-label text-[0.75rem] uppercase tracking-[0.2em] hover:bg-secondary transition-colors duration-300">
+                    Consultation Request
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#5f5e5e] dark:bg-[#111111] text-[#f9f9f9] min-h-[300px] flex flex-col justify-end">
+<div class="grid grid-cols-12 gap-8 px-12 py-16 w-full">
+<div class="col-span-12 lg:col-span-4 mb-12 lg:mb-0">
+<span class="text-md font-headline text-[#f9f9f9] block mb-4">VC SOLUTIONS GROUP</span>
+<p class="font-body text-[0.8rem] text-[#f9f9f9]/50 max-w-xs leading-relaxed">
+                    A boutique consultancy dedicated to the structural and aesthetic elevation of the luxury built environment.
+                </p>
+</div>
+<div class="col-span-6 lg:col-span-2">
+<span class="font-label text-[0.7rem] uppercase tracking-[0.12em] text-[#f9f9f9] mb-6 block">Locations</span>
+<ul class="space-y-3 font-label text-[0.7rem] text-[#f9f9f9]/50 uppercase tracking-[0.1em]">
+<li>Rye Brook</li>
+<li>Miami</li>
+</ul>
+</div>
+<div class="col-span-6 lg:col-span-2">
+<span class="font-label text-[0.7rem] uppercase tracking-[0.12em] text-[#f9f9f9] mb-6 block">Inquiries</span>
+<ul class="space-y-3 font-label text-[0.7rem] uppercase tracking-[0.1em]">
+<li><a class="text-[#f9f9f9]/50 hover:text-[#f9f9f9] transition-opacity" href="#">Contact</a></li>
+<li><a class="text-[#f9f9f9]/50 hover:text-[#f9f9f9] transition-opacity" href="#">Privacy</a></li>
+</ul>
+</div>
+<div class="col-span-12 lg:col-span-4 lg:text-right self-end mt-12 lg:mt-0">
+<p class="font-label text-[0.7rem] uppercase tracking-[0.12em] text-[#f9f9f9]/50">
+                    © 2024 VC SOLUTIONS GROUP. ALL RIGHTS RESERVED.
+                </p>
+</div>
+</div>
+</footer>
+</body></html>

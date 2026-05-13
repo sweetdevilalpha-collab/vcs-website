@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,700;1,400&amp;family=Manrope:wght@200;300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#3f3f3e",
+                    "on-background": "#383831",
+                    "secondary": "#6b6354",
+                    "surface-dim": "#e4e3d7",
+                    "tertiary-fixed-dim": "#ecc479",
+                    "inverse-on-surface": "#9e9d98",
+                    "surface": "#fffcf7",
+                    "tertiary-dim": "#715313",
+                    "error": "#a54731",
+                    "primary": "#5f5e5d",
+                    "tertiary-fixed": "#fbd185",
+                    "secondary-fixed-dim": "#ded3c0",
+                    "on-primary-fixed-variant": "#5c5b5a",
+                    "tertiary": "#7e5f1f",
+                    "surface-tint": "#5f5e5d",
+                    "inverse-surface": "#0e0e0c",
+                    "on-primary": "#faf7f5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#453f30",
+                    "error-dim": "#5c1202",
+                    "error-container": "#fe8b70",
+                    "surface-container-highest": "#eae8de",
+                    "outline-variant": "#babab0",
+                    "secondary-dim": "#5f5748",
+                    "surface-bright": "#fffcf7",
+                    "primary-fixed": "#e4e2e0",
+                    "on-tertiary-fixed": "#4a3400",
+                    "on-surface": "#383831",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#fcf9f3",
+                    "on-primary-container": "#525250",
+                    "primary-container": "#e4e2e0",
+                    "on-error-container": "#742410",
+                    "on-surface-variant": "#65655c",
+                    "on-secondary": "#ffffff",
+                    "background": "#fffcf7",
+                    "outline": "#818178",
+                    "tertiary-container": "#fbd185",
+                    "primary-fixed-dim": "#d6d4d2",
+                    "secondary-container": "#ede1cd",
+                    "primary-dim": "#535251",
+                    "surface-container": "#f6f4ec",
+                    "surface-container-high": "#f0eee5",
+                    "secondary-fixed": "#ede1cd",
+                    "on-tertiary-fixed-variant": "#6c500f",
+                    "on-secondary-fixed-variant": "#625b4b",
+                    "on-tertiary-container": "#624604",
+                    "inverse-primary": "#ffffff",
+                    "surface-variant": "#eae8de",
+                    "on-secondary-container": "#585142"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Noto Serif"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 1.25rem;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3, .font-serif { font-family: 'Noto Serif', serif; }
+        .tonal-shift-no-border { background-color: rgba(255, 252, 247, 0.8); backdrop-filter: blur(20px); }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-tertiary-container selection:text-on-tertiary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-stone-50/80 dark:bg-stone-950/80 backdrop-blur-xl">
+<div class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-serif tracking-tighter text-stone-900 dark:text-stone-100">ATELIER</div>
+<div class="hidden md:flex items-center gap-12">
+<a class="text-stone-900 dark:text-stone-100 font-medium border-b-px border-stone-900 dark:border-stone-100 text-[10px] uppercase tracking-widest transition-opacity duration-300 opacity-70" href="#">Portfolio</a>
+<a class="text-stone-400 dark:text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors duration-500 text-[10px] uppercase tracking-widest" href="#">Philosophy</a>
+<a class="text-stone-400 dark:text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors duration-500 text-[10px] uppercase tracking-widest" href="#">Journal</a>
+<a class="text-stone-400 dark:text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors duration-500 text-[10px] uppercase tracking-widest" href="#">Archive</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-stone-900 dark:text-stone-100 cursor-pointer" data-icon="menu">menu</span>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen w-full overflow-hidden flex items-end pb-24 px-8 md:px-16">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover grayscale-[0.2] brightness-75" data-alt="cinematic dusk view of a dark stone modernist house with large glass windows glowing with warm interior light reflected in a still infinity pool" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXT0OisbE0eolwTgnXgGZ7FlaglfCdFRLIRVr1kKFRIj43JQDaxQhQSTSexO7AnYeTVXcmJ1vJfJln6z0m8gq56Gg1GpG9SzyVy9qok4J51POTsiou1KqY1UG9lQbFogdEsRVRjd5CuKRv_6rmVPOjMITORcR1S1m8PQd4-cxf1dZh3yCRDXdfwvoyI9953zndf8X7tonyp2NZ7gzkrnN-Y45wv9CeF_HE5FxEJmjQcFNcoXVtAp-j_YiO6juCvMTGFSrQMqBmHQI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-screen-2xl mx-auto">
+<h1 class="text-6xl md:text-9xl font-serif text-on-primary-fixed tracking-tighter leading-none mb-4">Obsidian Residence</h1>
+<div class="flex items-center gap-4">
+<div class="h-[1px] w-12 bg-tertiary"></div>
+<p class="text-[10px] uppercase tracking-[0.3em] font-light text-on-primary-fixed">Monolith &amp; Shadow</p>
+</div>
+</div>
+</section>
+<!-- The Brief -->
+<section class="py-32 px-8 md:px-16 max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-24 items-start">
+<div class="md:col-span-7">
+<blockquote class="text-3xl md:text-5xl font-serif italic text-on-surface-variant leading-tight">
+                        "The house does not sit upon the landscape; it emerges from the silence of the earth, a dark mirror for the passing clouds."
+                    </blockquote>
+</div>
+<div class="md:col-span-4 md:col-start-9 pt-8">
+<p class="font-body text-body-md text-on-surface font-light leading-relaxed mb-8">
+                        Commissioned by a private collector of modern art, The Obsidian Residence was conceived as a dwelling that functions as a rhythmic sequence of shadows. Located on the edge of a dormant volcanic range, the structure utilizes local basalt and charred timber to disappear into its environment at twilight.
+                    </p>
+<p class="text-[10px] uppercase tracking-widest text-tertiary font-medium">Design Brief 01.0</p>
+</div>
+</div>
+</section>
+<!-- The Elements (Materiality) -->
+<section class="bg-surface-container-low py-32 px-8 md:px-16">
+<div class="max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+<div>
+<span class="text-[10px] uppercase tracking-[0.2em] font-light text-secondary">Material Palette</span>
+<h2 class="text-4xl font-serif mt-2">The Elements</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="space-y-6">
+<div class="aspect-[4/5] bg-surface-container overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="extreme close-up of rough charcoal basalt stone texture with subtle crystalline glints and deep crevices" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQKt9NvnzWAaWON2Y0xpaFtd_12lb7AoAkH8b1yBNI23sU1v_8UOSBmroCzwFW6tkxjk5zDiP4rjIV0jTuAPY-vT-ujtLB7uSGCit_dYR8CXqr8RmBICiGRnlQ9IK2uNHjrY94e-Ne9tpGAXDSuklejJz3ZNKjM91AtMsJ24v11J-KRNy1KCbtQgwgFoMPNYsytzhWmNl72uJH0O2bqBRJFocm_ZedMZQYMowPX-X3kc__XJ56lJ_p3-2clzcTReCqV5iEri473T8"/>
+</div>
+<div>
+<h3 class="font-serif text-xl mb-2">Basalt</h3>
+<p class="font-body text-sm text-on-surface-variant font-light leading-relaxed">Extracted from the site's own geological history, the stone provides a thermal mass that grounds the structure in the ancient landscape.</p>
+</div>
+</div>
+<div class="space-y-6 md:mt-24">
+<div class="aspect-[4/5] bg-surface-container overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="brushed blackened steel panel detail showing fine metallic grain and subtle reflections of soft light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv6Dc_wegY3tHzfXTHxddRHzU8EU9HWK8yqkFvHswTV4c812Ogyr13_cxk0Sri_ENz1PGvnnyhtWgj5xonErJuoJhvQqMbczxupbetIwECkJCTinJxiJKOIY51RSq3vUdWt_eo12gzVV55B9ycJ88549cv3Yly3W8B-Ghy6sKBx5lSwddq36VwIzi8Y4ipPlYR6T8OCm31c2uKjXWxK7Ip9tJpTjNcWvIKELdL317_cH4tqIMCQP-pX5kxSeH-BQ__c09u01bDDfI"/>
+</div>
+<div>
+<h3 class="font-serif text-xl mb-2">Blackened Steel</h3>
+<p class="font-body text-sm text-on-surface-variant font-light leading-relaxed">Cold, precise intersections of steel create the skeleton of the home, offering a sharp contrast to the organic irregularities of stone.</p>
+</div>
+</div>
+<div class="space-y-6">
+<div class="aspect-[4/5] bg-surface-container overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="vertical slats of charred cedar wood Shou Sugi Ban technique showing rich black carbonized texture and rhythmic shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtwFuekUHVNTGwhVJWnbqY2jSgs-8CjFUGxMKDh3KlVsvW6SFXsP7fnZPM53lU4hYpsCMDyacL0AfdaCLDtEWr6X6VjPF_keLWMtaqLfWqEMFgMb-MfiMRpw-h2WewU9GF_6brtAN94YETYGKsQxYyRNF4SN5NU6y9Ddd5AtsjSzom0BL1mB5lBtkwPuehSBwmB6cU2mbfR5-7aM-dHWnOeO5IiUMDcPywsAY_9cEhnDjNEh-Ri_HMNXwDSu6j3xuIgFeCvMCNda4"/>
+</div>
+<div>
+<h3 class="font-serif text-xl mb-2">Shou Sugi Ban</h3>
+<p class="font-body text-sm text-on-surface-variant font-light leading-relaxed">Cedar wood preserved by fire. This carbonized layer protects the exterior while introducing a velvety, tactile depth to the facades.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Narrative (Editorial Grid) -->
+<section class="py-32 space-y-32">
+<!-- Full Width Image -->
+<div class="w-full px-8 md:px-16">
+<div class="max-w-screen-2xl mx-auto space-y-8">
+<img alt="" class="w-full aspect-[21/9] object-cover" data-alt="wide shot of the interior corridor of the obsidian residence with dramatic floor-to-ceiling glass and sunlight casting long shadows across dark stone floors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj8AyMr9FXxiFR1pCGb1DBS2jADaGIa6WZFtEJakbZM4QJ906APiZ0sUHYORdyL9H_lsVcSTorOoisErFHYWlJExSmTPQ6X75ekoiI9dM5IPyE__HhwGtuCT7QkQBzFXdp5vuKxGQfBi7CKNnxvKXG_epjfYo0m3ERFWtMQtyOV6DpfE833T-NpyqQ59esB-AS4sSQdnGCkNVR9im6kTV1W-5UpWg7Qn6qTuuxlAegvw-ryCZMMSstdTYVvUpIcYovhglq-ovWnR4"/>
+<div class="max-w-md ml-auto text-right">
+<p class="text-[10px] uppercase tracking-widest text-tertiary mb-2">01 / Sequence</p>
+<p class="font-serif italic text-lg leading-relaxed">The entrance is a compression chamber of shadow, designed to cleanse the palate before the vastness of the vista is revealed.</p>
+</div>
+</div>
+</div>
+<!-- Asymmetric Grid -->
+<div class="px-8 md:px-16 max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+<div class="md:col-span-5">
+<img alt="" class="w-full aspect-[3/4] object-cover" data-alt="low angle detail of a cantilevered stone roof against a deep blue evening sky with a single bright star" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIpsvOEW41eZtrG1tweixCuRuJ_66vD1h2ZH3Rl2Qq4Og3hGxdgZWaebwmL6Bv_T9nnlHVGGByjIsLGyFVHuDbvSrzERFuVsw680SEYGkNjIIZPBUs4uUfyarJby3Z6qafERqYQXpLeCgMEY3jRqIyZc2e7zUGjd8oPB70Jz-DY4J--t-_IW2gXiCAJ2GSQ-CnFQOwYXWH0Has4C52qjuz3N6ySAUWwk2vevWZfLqWU8v92gKuXVRPv2rex1I3hJmVopq23D1FmFY"/>
+<p class="mt-8 text-[10px] uppercase tracking-widest text-tertiary mb-2">02 / Gravity</p>
+<p class="font-serif italic text-lg">Structural daring meets elemental weight. Heavy stone floats over glass.</p>
+</div>
+<div class="md:col-span-6 md:col-start-7">
+<img alt="" class="w-full aspect-square object-cover" data-alt="interior view of a minimal bedroom with a low profile bed and large window framing a single gnarled tree in the landscape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEp4bRaA_3I32Scphqni8N_Az-PguN1LeHiLQEeMS6LlIzUBOXORvaTZLLH6m45GVHwOzRs8b34bJtQoSxh5cARXiqsr5vMdLrZKxlUc8hyJhpJ4daYqw-XQGjKXJb6KJq48-CoP8yyD2spPSOYOB6_nlxynGkzaG_Z1o1u2pn80LEGARf1lHIdxp8UK2U28Ycdm_6A55E2WhhdY10hplbIoosEoqrncrmydc9I64jTEoiO0HNX50BI2TD7cGXYWerdI8rGtykZVo"/>
+<div class="mt-8 max-w-sm">
+<p class="text-[10px] uppercase tracking-widest text-tertiary mb-2">03 / Sanctuary</p>
+<p class="font-body text-on-surface font-light leading-relaxed">A space for quiet contemplation, where the architecture recedes to prioritize the singular dialogue between inhabitant and nature.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Architectural Detail -->
+<section class="bg-surface-container-highest py-32 px-8 md:px-16 overflow-hidden">
+<div class="max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between mb-24">
+<div>
+<span class="text-[10px] uppercase tracking-[0.2em] font-light text-on-surface-variant">Technical Study</span>
+<h2 class="text-4xl font-serif mt-2">Structural Blueprint</h2>
+</div>
+<div class="max-w-xs mt-8 md:mt-0">
+<p class="text-xs font-body font-light text-on-surface-variant leading-relaxed">
+                            A study in 1:100 scale. The interplay of void and mass is meticulously calculated to balance privacy with transparency.
+                        </p>
+</div>
+</div>
+<div class="relative w-full aspect-[16/7] flex items-center justify-center">
+<img alt="" class="w-full h-full object-contain opacity-60 mix-blend-multiply" data-alt="minimalist architectural floor plan of a modern house using very fine black lines on a clean white background with elegant sans-serif typography labeling rooms" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGLLXbT4c1TxDp_Oweh_76dP_SwvCuSu0g3XS-zfm3-oc4DhDK5KNlp-8Y2F7pFtFzMCpKYEwXa_FsaArXjNBiTtBzJ72H72aqLXFUQFpm3reGtn0pVbcMpnWZ6ftLIBu6vFjzCqzby-VxFRF6GodCISpxUQ4xrKi6QXQmPIFdj1I-XsDD1bzNDqwwabGHFjYsT7UzrbK2Iqn5vJz5PUkxPd5-BVFLtctL0P-0QfPOL4eiLqC9sWuBmD0UVJhK-QJe2WNkVdc2Rek"/>
+</div>
+</div>
+</section>
+<!-- Next Project Link -->
+<section class="py-48 px-8 text-center bg-background">
+<a class="group inline-block" href="#">
+<span class="text-[10px] uppercase tracking-[0.4em] font-light text-secondary block mb-4 group-hover:text-tertiary transition-colors duration-500">Continue the Journey</span>
+<span class="text-4xl md:text-6xl font-serif text-on-surface group-hover:italic transition-all duration-700">Marantha Pavillion</span>
+<div class="mt-8 h-[1px] w-0 group-hover:w-full bg-primary mx-auto transition-all duration-1000"></div>
+</a>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-12 py-24 flex flex-col md:flex-row justify-between items-center gap-8 bg-stone-100 dark:bg-stone-900/30 border-t border-stone-200/20">
+<div class="text-lg font-serif italic text-stone-900 dark:text-stone-100">Atelier Studio.</div>
+<div class="flex gap-12">
+<a class="text-[10px] uppercase tracking-[0.2em] font-light Manrope text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-50 underline-offset-4 decoration-stone-300 transition-transform duration-300 hover:translate-y-[-1px]" href="#">Instagram</a>
+<a class="text-[10px] uppercase tracking-[0.2em] font-light Manrope text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-50 underline-offset-4 decoration-stone-300 transition-transform duration-300 hover:translate-y-[-1px]" href="#">LinkedIn</a>
+<a class="text-[10px] uppercase tracking-[0.2em] font-light Manrope text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-50 underline-offset-4 decoration-stone-300 transition-transform duration-300 hover:translate-y-[-1px]" href="#">Contact</a>
+<a class="text-[10px] uppercase tracking-[0.2em] font-light Manrope text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-50 underline-offset-4 decoration-stone-300 transition-transform duration-300 hover:translate-y-[-1px]" href="#">Privacy</a>
+</div>
+<div class="text-[10px] uppercase tracking-[0.2em] font-light Manrope text-stone-500 dark:text-stone-400">
+            © 2024 Atelier Studio. All rights reserved.
+        </div>
+</footer>
+</body></html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d4dbdd",
+                        "outline-variant": "#adb3b4",
+                        "error-dim": "#4e0309",
+                        "surface-container": "#ebeeef",
+                        "primary-dim": "#535252",
+                        "on-error": "#fff7f6",
+                        "on-surface-variant": "#5a6061",
+                        "inverse-primary": "#ffffff",
+                        "primary": "#5f5e5e",
+                        "on-tertiary-container": "#5a5c5c",
+                        "tertiary-fixed-dim": "#e5e5e5",
+                        "secondary-dim": "#56534b",
+                        "on-secondary-fixed-variant": "#5f5b53",
+                        "error": "#9f403d",
+                        "outline": "#757c7d",
+                        "primary-fixed": "#e5e2e1",
+                        "surface-container-high": "#e4e9ea",
+                        "on-surface": "#2d3435",
+                        "primary-container": "#e5e2e1",
+                        "surface-bright": "#f9f9f9",
+                        "surface-variant": "#dde4e5",
+                        "secondary-fixed-dim": "#dad4c9",
+                        "tertiary-container": "#f3f3f3",
+                        "inverse-surface": "#0c0f0f",
+                        "error-container": "#fe8983",
+                        "on-primary": "#faf7f6",
+                        "surface": "#f9f9f9",
+                        "tertiary": "#5e5f60",
+                        "on-secondary": "#fff8ee",
+                        "tertiary-fixed": "#f3f3f3",
+                        "surface-container-highest": "#dde4e5",
+                        "surface-container-low": "#f2f4f4",
+                        "background": "#f9f9f9",
+                        "secondary-fixed": "#e8e2d7",
+                        "on-primary-container": "#525151",
+                        "on-error-container": "#752121",
+                        "on-primary-fixed-variant": "#5c5b5b",
+                        "surface-tint": "#5f5e5e",
+                        "on-secondary-fixed": "#423f38",
+                        "on-tertiary-fixed-variant": "#656667",
+                        "primary-fixed-dim": "#d7d4d3",
+                        "on-tertiary-fixed": "#484a4a",
+                        "on-primary-fixed": "#403f3f",
+                        "secondary": "#635f57",
+                        "inverse-on-surface": "#9c9d9d",
+                        "secondary-container": "#e8e2d7",
+                        "on-tertiary": "#f9f9f9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#55514a",
+                        "on-background": "#2d3435",
+                        "tertiary-dim": "#525354"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .serif-italic { font-family: 'Newsreader', serif; font-style: italic; }
+        .headline-text { font-family: 'Newsreader', serif; }
+        .blueprint-tracking { letter-spacing: 0.08rem; }
+        .nav-link-tracking { letter-spacing: 0.15em; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-on-surface selection:text-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/60 dark:bg-black/60 backdrop-blur-xl border-b border-neutral-200/20 dark:border-neutral-800/20">
+<div class="flex justify-between items-center w-full px-12 h-20">
+<div class="text-xl font-medium tracking-widest Newsreader italic text-neutral-900 dark:text-neutral-50 headline-text serif-italic">
+                VC SOLUTIONS
+            </div>
+<div class="hidden md:flex space-x-12">
+<a class="nav-link-tracking text-[11px] font-medium transition-colors duration-500 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 uppercase" href="#">STRATEGY</a>
+<a class="nav-link-tracking text-[11px] font-medium transition-colors duration-500 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 uppercase" href="#">PORTFOLIO</a>
+<a class="nav-link-tracking text-[11px] font-medium transition-colors duration-500 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 uppercase" href="#">INSIGHTS</a>
+<a class="nav-link-tracking text-[11px] font-medium transition-colors duration-500 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 uppercase" href="#">NETWORK</a>
+</div>
+<button class="nav-link-tracking text-[11px] font-bold border-b border-neutral-900 dark:border-neutral-50 pb-1 text-neutral-900 dark:text-neutral-50 uppercase">INQUIRE</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col justify-center px-12 md:px-24">
+<div class="max-w-5xl">
+<p class="font-label text-secondary blueprint-tracking text-xs mb-8 uppercase">Introduction</p>
+<h1 class="headline-text text-6xl md:text-8xl font-extralight leading-[0.95] text-on-surface mb-12">
+                    The Silent <span class="serif-italic">Architect</span> <br/> of Prestige.
+                </h1>
+<div class="grid grid-cols-12">
+<div class="col-start-1 col-span-12 md:col-start-6 md:col-span-7">
+<p class="text-lg md:text-2xl font-light text-secondary leading-relaxed mb-8">
+                            VC Solutions operates in the space between ambition and legacy. We do not merely manage capital; we construct the invisible frameworks that allow visionary enterprises to endure across generations.
+                        </p>
+<div class="w-24 h-px bg-on-surface"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Philosophy Section -->
+<section class="py-32 bg-surface-container-low">
+<div class="px-12 md:px-24 grid grid-cols-1 md:grid-cols-12 gap-24 items-center">
+<div class="md:col-span-5 order-2 md:order-1">
+<img class="w-full aspect-[3/4] object-cover filter grayscale" data-alt="monolithic concrete architectural detail with sharp shadows and clear blue sky in high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNKb8peHbRCPiF_jxIyZDk9zXak9PpxICHc64UfLiyzSUwMOQFmZXy6bWKfxlviLP1dNcLHn9eZBcL_4Bs_EyovOsq67pTlwiAoMdSRolAh_C_QOUbijSKatjYveerI56Y0cJSQ6ukR5iOqpFgosBccTBsOsdt_rotSnSyUPRUuwqCEOgNeL2av0KD7Zn40_prHJBBYFlfkceTZDMJsuElI1pG7L-tmZy34KktX-AcdKyWwBT8u8Ne5tFj609Hpa_6tjppYbswTDM"/>
+</div>
+<div class="md:col-span-7 order-1 md:order-2">
+<h2 class="headline-text text-4xl md:text-5xl mb-12 leading-tight">Quiet Authority. <br/> Principled Governance.</h2>
+<p class="text-on-surface-variant font-light leading-loose max-w-xl mb-12">
+                        Our philosophy is built on the premise that true influence is seldom loud. By maintaining a principal-led approach, we ensure that every strategic pivot is anchored in deep accountability. We treat every partnership as a monumental structure—requiring a foundation of absolute trust and the precision of fine craftsmanship.
+                    </p>
+<div class="space-y-8">
+<div class="flex items-start gap-6 border-b border-outline-variant/20 pb-8">
+<span class="font-headline text-3xl italic">01</span>
+<div>
+<h4 class="font-bold blueprint-tracking text-[11px] uppercase mb-2">Immutable Integrity</h4>
+<p class="text-sm text-secondary">A commitment to ethical fortitude that remains unshakeable regardless of market volatility.</p>
+</div>
+</div>
+<div class="flex items-start gap-6 border-b border-outline-variant/20 pb-8">
+<span class="font-headline text-3xl italic">02</span>
+<div>
+<h4 class="font-bold blueprint-tracking text-[11px] uppercase mb-2">Generational Horizon</h4>
+<p class="text-sm text-secondary">We measure success in decades, not quarters, prioritizing the longevity of the institutional name.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Principal Accountability -->
+<section class="py-32 bg-surface">
+<div class="px-12 md:px-24">
+<div class="flex flex-col md:flex-row justify-between items-end mb-24">
+<h2 class="headline-text text-5xl md:text-7xl font-extralight md:w-1/2">The Principal <br/> <span class="serif-italic">Mandate</span>.</h2>
+<p class="font-label text-secondary blueprint-tracking text-xs uppercase mt-8 md:mt-0">Direct oversight. No proxies.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+<div class="p-12 border-l border-t border-outline-variant/30 flex flex-col justify-between h-[400px]">
+<h3 class="headline-text text-3xl">Strategic Alignment</h3>
+<p class="text-sm text-secondary leading-relaxed">Every initiative is vetted directly by our founding partners, ensuring that the firm's core values are injected into every deployment.</p>
+</div>
+<div class="p-12 border-l border-t border-outline-variant/30 flex flex-col justify-between h-[400px] bg-on-surface text-surface">
+<h3 class="headline-text text-3xl">Unfiltered Clarity</h3>
+<p class="text-sm text-surface/70 leading-relaxed">We remove the layers of corporate bureaucracy to provide our partners with direct access to decision-makers and raw market truths.</p>
+</div>
+<div class="p-12 border-l border-t border-r border-outline-variant/30 flex flex-col justify-between h-[400px]">
+<h3 class="headline-text text-3xl">Legacy Preservation</h3>
+<p class="text-sm text-secondary leading-relaxed">Protecting the reputation of our network is our primary duty. We act as the stewards of institutional identity.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Section / Image Bleed -->
+<section class="relative h-[819px] flex items-center justify-center overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="dramatic minimalist skyscraper looking up from base showing clean lines and geometric shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLFtOGGfSDwZtCoeyx0CQG0oHppM8je6RWvuF4JufX9GOipwtMHefwSkBp1vXmWMxCAPmX11E5oZ6kQJzQSMUDMXVZdTqBYyICl-gXHfyRoN09dH29uQnnAUh7m8DQemuWJMR3Qb6AOyK0Lit45jj4ZIBDTtWvbavD7JFoZWb5YOAugCBK9xLskDjzQEt5OTSZ_Usttg0AwQJvrKE15HNXnmTS8b8HFTIpLdPn_0zmcVK6oBGsSM1ncW7LWWxezFCdkl1ho1TT2eU"/>
+<div class="absolute inset-0 bg-on-surface/40 backdrop-blur-[2px]"></div>
+<div class="relative z-10 text-center px-6">
+<h2 class="headline-text text-surface text-4xl md:text-6xl font-light mb-8">Four Decades of Refinement.</h2>
+<div class="flex justify-center gap-12 text-surface/80">
+<div class="text-center">
+<p class="text-4xl headline-text">120+</p>
+<p class="blueprint-tracking text-[10px] uppercase">Major Projects</p>
+</div>
+<div class="w-px h-12 bg-surface/30"></div>
+<div class="text-center">
+<p class="text-4xl headline-text">$4.2B</p>
+<p class="blueprint-tracking text-[10px] uppercase">Assets Structured</p>
+</div>
+<div class="w-px h-12 bg-surface/30"></div>
+<div class="text-center">
+<p class="text-4xl headline-text">14</p>
+<p class="blueprint-tracking text-[10px] uppercase">Global Markets</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final Call to Action -->
+<section class="py-48 px-12 md:px-24 flex flex-col items-center text-center">
+<p class="font-label text-secondary blueprint-tracking text-xs mb-8 uppercase">Connect With Us</p>
+<h2 class="headline-text text-5xl md:text-7xl font-extralight mb-16 max-w-4xl">
+                Ready to secure your <span class="serif-italic">architectural legacy</span>?
+            </h2>
+<button class="bg-on-surface text-surface px-12 py-5 blueprint-tracking text-xs font-bold transition-all duration-500 hover:bg-surface hover:text-on-surface border border-on-surface uppercase">
+                INITIATE DIALOGUE
+            </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#2D3435] grid grid-cols-12 gap-8 px-16 py-24 w-full">
+<div class="col-span-12 md:col-span-6">
+<span class="text-2xl font-light Newsreader text-[#FAFAFA] mb-8 block headline-text">VC SOLUTIONS</span>
+<p class="text-[#FAFAFA] font-label blueprint-tracking text-xs max-w-sm mb-12 opacity-60">
+                Architecting institutional resilience through principal-led strategy and quiet, unyielding governance since 1984.
+            </p>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h4 class="text-[#FAFAFA] headline-text text-lg mb-6">Navigation</h4>
+<ul class="space-y-4">
+<li><a class="text-[#635F57] hover:text-[#FAFAFA] transition-colors duration-300 font-body blueprint-tracking text-xs" href="#">PRINCIPAL OFFICE</a></li>
+<li><a class="text-[#635F57] hover:text-[#FAFAFA] transition-colors duration-300 font-body blueprint-tracking text-xs" href="#">STRATEGY</a></li>
+<li><a class="text-[#635F57] hover:text-[#FAFAFA] transition-colors duration-300 font-body blueprint-tracking text-xs" href="#">NETWORK</a></li>
+</ul>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h4 class="text-[#FAFAFA] headline-text text-lg mb-6">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-[#635F57] hover:text-[#FAFAFA] transition-colors duration-300 font-body blueprint-tracking text-xs" href="#">LEGAL COMPLIANCE</a></li>
+<li><a class="text-[#635F57] hover:text-[#FAFAFA] transition-colors duration-300 font-body blueprint-tracking text-xs" href="#">PRIVACY</a></li>
+<li><a class="text-[#635F57] hover:text-[#FAFAFA] transition-colors duration-300 font-body blueprint-tracking text-xs" href="#">PARTNERSHIPS</a></li>
+</ul>
+</div>
+<div class="col-span-12 pt-12 border-t border-[#635F57]/30">
+<p class="text-[#635F57] font-body blueprint-tracking text-xs">© 2024 VC SOLUTIONS GROUP. ARCHITECTURAL INTEGRITY SECURED.</p>
+</div>
+</footer>
+</body></html>
